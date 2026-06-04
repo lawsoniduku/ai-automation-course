@@ -151,50 +151,6 @@ Every single one of these is buildable by the end of this course.`,
         tools: ["Google Docs or Notion (for documentation)", "Google Sheets or Airtable (for the matrix)", "No automation tools needed yet — this is a thinking exercise"],
         successCriteria: "You know you've succeeded when you can look at any business and immediately spot 5+ automation opportunities within 10 minutes.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "What is AI? A Simple Explanation for Beginners",
-          url: "https://www.ibm.com/topics/artificial-intelligence",
-          source: "IBM",
-          description: "Clear, jargon-free breakdown of AI types and real-world applications from one of the world's leading tech companies.",
-        },
-        {
-          type: "article",
-          title: "What is Business Process Automation?",
-          url: "https://zapier.com/blog/business-process-automation/",
-          source: "Zapier Blog",
-          description: "Practical guide to understanding automation in a business context, with real examples across industries.",
-        },
-        {
-          type: "video",
-          title: "Zapier AI Tutorial for Beginners: Automation Made Simple 2026",
-          url: "https://www.youtube.com/watch?v=BpMZTSmClmo",
-          source: "YouTube — March 2026",
-          description: "A beginner-friendly walkthrough of how modern automation tools connect apps, reduce manual work, and use AI — fully updated for 2026.",
-        },
-        {
-          type: "video",
-          title: "Prompt Engineering 2.0 Course (2026 Edition) — What AI Really Is",
-          url: "https://www.youtube.com/watch?v=MYeBSy5eHBk",
-          source: "YouTube — January 2026 · 1M+ views",
-          description: "Updated from the original 1M-view course — covers how AI has evolved in 2026, what LLMs can now do, and how to get results from them immediately.",
-        },
-        {
-          type: "article",
-          title: "The State of Business Automation 2024",
-          url: "https://zapier.com/blog/state-of-business-automation/",
-          source: "Zapier Blog",
-          description: "Data-backed report on how companies are using automation today — great for understanding the landscape you are entering.",
-        },
-        {
-          type: "tool",
-          title: "draw.io — Free Flowchart & Diagram Tool",
-          url: "https://app.diagrams.net/",
-          source: "diagrams.net",
-          description: "The best free tool for drawing automation flowcharts and process maps. No account needed.",
-        },
-      ],
     },
     {
       id: 2,
@@ -250,7 +206,7 @@ Any restrictions or style requirements?
 *"Do not make assumptions. If you cannot classify with confidence, return 'Unclear'."*
 
 **Full Example Prompt:**
-\'\'\`
+[ /code ]
 You are a customer service classifier for a Nigerian bank.
 
 Your task is to read the customer message below and extract key information.
@@ -270,7 +226,7 @@ Rules:
 - High urgency = account blocked, fraud, money missing
 
 Customer message: [INSERT MESSAGE HERE]
-\'\'\`
+[ /code ]
 
 This prompt works perfectly inside an automation — the JSON output can be parsed and used to route the message automatically.`,
         },
@@ -373,50 +329,6 @@ Never expect perfection on the first try. Test → Identify failure modes → Ad
         tools: ["ChatGPT (free tier works)", "Claude.ai (free tier works)", "Notion or Airtable (free tier)", "Google Docs for documentation"],
         successCriteria: "You know you've succeeded when you can give your prompt library to someone else, they can use it without your help, and it produces consistent, useful outputs.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "Prompt Engineering Guide — The Definitive Reference",
-          url: "https://www.promptingguide.ai/",
-          source: "PromptingGuide.ai",
-          description: "The most comprehensive free prompt engineering resource available. Covers all major techniques with examples.",
-        },
-        {
-          type: "article",
-          title: "OpenAI Prompt Engineering Best Practices",
-          url: "https://platform.openai.com/docs/guides/prompt-engineering",
-          source: "OpenAI Docs",
-          description: "Official guidance from OpenAI on writing effective prompts — directly from the people who built ChatGPT.",
-        },
-        {
-          type: "video",
-          title: "Prompt Engineering 2.0 Course (2026 Edition)",
-          url: "https://www.youtube.com/watch?v=MYeBSy5eHBk",
-          source: "YouTube — January 2026 · 1M+ views on original",
-          description: "The 2026 update to one of the most-watched prompt engineering courses ever made. Covers new techniques including context engineering and flow engineering.",
-        },
-        {
-          type: "video",
-          title: "Prompt Engineering Full Course 2026 [FREE] — Simplilearn",
-          url: "https://www.youtube.com/watch?v=xdbwe9R0NHo",
-          source: "YouTube — February 2026",
-          description: "Comprehensive 2026 prompt engineering course covering all major techniques: zero-shot, few-shot, chain-of-thought, and structured output prompting.",
-        },
-        {
-          type: "article",
-          title: "How to Write AI Prompts That Actually Work",
-          url: "https://zapier.com/blog/ai-prompts/",
-          source: "Zapier Blog",
-          description: "Practical prompt writing guide with business-focused examples perfect for automation contexts.",
-        },
-        {
-          type: "tool",
-          title: "PromptPerfect — AI Prompt Optimizer",
-          url: "https://promptperfect.jina.ai/",
-          source: "Jina AI",
-          description: "Paste your prompt and get an AI-optimized version. Great for testing and learning from improvements.",
-        },
-      ],
     },
     {
       id: 3,
@@ -486,8 +398,8 @@ Actions are the steps that execute. They can be:
 
 **Data Mapping — How information flows:**
 At each step, data from previous steps is available. You "map" it:
-- Step 1 creates: '{customer_name, email, order_id, amount}'
-- Step 2 uses: 'customer_name' to personalize, 'email' to send to, 'amount' to check threshold
+- Step 1 creates: {'{customer_name, email, order_id, amount}'}
+- Step 2 uses: customer_name to personalize, email to send to, amount to check threshold
 
 This data flow is the core of automation design.`,
         },
@@ -566,50 +478,6 @@ Every automation should have a README:
         tools: ["draw.io (free) or Miro", "Google Docs for documentation", "No automation platforms needed yet"],
         successCriteria: "Someone else should be able to read your designs and build the automation without asking you questions.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "Business Process Mapping: A Complete Guide",
-          url: "https://www.process.st/business-process-mapping/",
-          source: "Process Street",
-          description: "Step-by-step guide to mapping business processes before automating them — essential reading before building anything.",
-        },
-        {
-          type: "article",
-          title: "Workflow Automation Design Patterns",
-          url: "https://zapier.com/blog/workflow-automation/",
-          source: "Zapier Blog",
-          description: "Real-world design patterns for structuring automation workflows — triggers, actions, filters, and logic explained clearly.",
-        },
-        {
-          type: "video",
-          title: "How to Use Zapier in 2026: Complete Setup & Strategy",
-          url: "https://www.youtube.com/watch?v=AqVB9ZU9cGg",
-          source: "YouTube — January 2026",
-          description: "Covers workflow strategy and design thinking before building — how to map a process, identify automation points, and structure your first Zap end to end.",
-        },
-        {
-          type: "video",
-          title: "What is n8n? Complete Beginner's Guide to Workflow Automation in 2026",
-          url: "https://www.youtube.com/watch?v=GEMl9ExpKjM",
-          source: "YouTube — February 2026",
-          description: "Explains the systems thinking behind workflow automation — triggers, actions, logic, and how all parts connect — before you write a single automation step.",
-        },
-        {
-          type: "article",
-          title: "Webhook vs Polling: Which Should You Use?",
-          url: "https://zapier.com/blog/what-are-webhooks/",
-          source: "Zapier Blog",
-          description: "Clear explanation of the two ways automations can be triggered — and when to use each.",
-        },
-        {
-          type: "tool",
-          title: "Miro — Visual Collaboration & Workflow Mapping",
-          url: "https://miro.com/",
-          source: "Miro",
-          description: "Free online whiteboard for drawing workflow diagrams and automation blueprints collaboratively.",
-        },
-      ],
     },
     {
       id: 4,
@@ -773,50 +641,6 @@ A webhook is a URL that "catches" data sent to it.
         tools: ["Zapier (free account)", "Google Forms", "Google Sheets", "Gmail", "Slack (optional, free tier)"],
         successCriteria: "Submit a test lead and watch the entire system run automatically — sheet updated, emails sent, notifications triggered — within 2 minutes.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "Zapier Getting Started Guide — Official Documentation",
-          url: "https://zapier.com/help/create/basics/getting-started-with-zapier",
-          source: "Zapier Help",
-          description: "The official beginner guide from Zapier. Read this alongside Module 4 to fill in any gaps.",
-        },
-        {
-          type: "article",
-          title: "101 Zapier Automations to Try Right Now",
-          url: "https://zapier.com/blog/zapier-automation-ideas/",
-          source: "Zapier Blog",
-          description: "A huge list of real Zap ideas across different business functions — great for inspiration and expanding your thinking.",
-        },
-        {
-          type: "video",
-          title: "How to Use Zapier for Beginners | Complete Tutorial 2026",
-          url: "https://www.youtube.com/watch?v=OH1m2urCgt4",
-          source: "YouTube — March 2026",
-          description: "Complete hands-on Zapier tutorial covering triggers, actions, filters, paths, and formatter — fully updated with Zapier's 2026 AI features.",
-        },
-        {
-          type: "video",
-          title: "Zapier Tutorial For Beginners — Updated 2026 (Paths, Filters & Webhooks)",
-          url: "https://www.youtube.com/watch?v=-1mApi3JFFE",
-          source: "YouTube — February 2026",
-          description: "Deep dive into Zapier's advanced features — Paths for branching logic, Filters to gate workflows, Formatter to transform data, and Webhooks for custom triggers.",
-        },
-        {
-          type: "article",
-          title: "How to Use Webhooks in Zapier",
-          url: "https://zapier.com/blog/what-are-webhooks/",
-          source: "Zapier Blog",
-          description: "Practical guide to using webhooks as triggers — essential for connecting apps that do not have native Zapier support.",
-        },
-        {
-          type: "tool",
-          title: "Zapier Template Library",
-          url: "https://zapier.com/apps",
-          source: "Zapier",
-          description: "Browse thousands of pre-built Zap templates. Great way to learn by studying how others have built automations.",
-        },
-      ],
     },
     {
       id: 5,
@@ -995,50 +819,6 @@ This pattern is powerful — collect data from multiple runs, then compile into 
         tools: ["Make.com (free account)", "Airtable (free)", "OpenAI API (free tier / pay-as-you-go)", "Gmail", "Postman (free) for testing webhooks"],
         successCriteria: "Send 10 test leads through your system with different characteristics and verify each one gets the right treatment — correct score, correct sequence, correct notifications.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "Make.com Official Getting Started Guide",
-          url: "https://www.make.com/en/help/scenarios",
-          source: "Make Help Center",
-          description: "Official documentation covering scenarios, modules, connections and all core Make concepts.",
-        },
-        {
-          type: "article",
-          title: "Make vs Zapier: Full Comparison for 2024",
-          url: "https://zapier.com/blog/make-vs-zapier/",
-          source: "Zapier Blog",
-          description: "Detailed breakdown of when to use Make versus Zapier — helps you decide which tool fits each project.",
-        },
-        {
-          type: "video",
-          title: "Make.com Tutorial for Beginners 2026 (Full Guide)",
-          url: "https://www.youtube.com/watch?v=CLutx-rqGgc",
-          source: "YouTube — January 2026",
-          description: "Full walkthrough of Make.com from account setup to building complex scenarios with routers, filters, AI agents, and web scraping — fully updated for 2026.",
-        },
-        {
-          type: "video",
-          title: "Make.com Tutorial for Beginners (2026) — Full Guide incl. AI Agents",
-          url: "https://www.youtube.com/watch?v=SVkiqiSVo3k",
-          source: "YouTube — January 2026",
-          description: "Covers iterators, aggregators, routers, error handling and how to plug AI into Make scenarios — the exact concepts you need for Module 5's project.",
-        },
-        {
-          type: "article",
-          title: "Make.com Data Transformation Functions Reference",
-          url: "https://www.make.com/en/help/functions",
-          source: "Make Help Center",
-          description: "Complete list of Make's built-in functions for transforming text, dates, numbers, and arrays.",
-        },
-        {
-          type: "tool",
-          title: "Make.com Template Library",
-          url: "https://www.make.com/en/templates",
-          source: "Make",
-          description: "Hundreds of pre-built scenario templates across every business function. Study them to learn advanced patterns.",
-        },
-      ],
     },
     {
       id: 6,
@@ -1197,50 +977,6 @@ This architecture handles thousands of events per hour reliably.`,
         tools: ["n8n (cloud trial or Railway deployment)", "Airtable (free)", "OpenAI API key", "Postman (for testing)", "Slack (optional)"],
         successCriteria: "Send a mock critical support ticket through your webhook and watch: classification happen, routing fire, draft response generate, Airtable record created, and notification sent — all within 10 seconds.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "n8n Official Documentation — Getting Started",
-          url: "https://docs.n8n.io/getting-started/",
-          source: "n8n Docs",
-          description: "Official n8n documentation. Bookmark this — you will return to it constantly as you build more complex workflows.",
-        },
-        {
-          type: "article",
-          title: "n8n vs Make vs Zapier: The Definitive 2024 Comparison",
-          url: "https://n8n.io/blog/n8n-vs-zapier/",
-          source: "n8n Blog",
-          description: "Honest comparison of all three major platforms covering pricing, complexity, and best use cases for each.",
-        },
-        {
-          type: "video",
-          title: "n8n Automation Tutorial 2026: Complete Beginner's Guide",
-          url: "https://www.youtube.com/watch?v=jCWPqTDgplk",
-          source: "YouTube — April 2026",
-          description: "Comprehensive beginner-to-intermediate n8n tutorial covering all core nodes, webhooks, real workflow builds, and the 2026 AI agent framework.",
-        },
-        {
-          type: "video",
-          title: "n8n Tutorial for Beginners | Build Your First Automation [2026]",
-          url: "https://www.youtube.com/watch?v=dhqNVh-4AMQ",
-          source: "YouTube — March 2026",
-          description: "Hands-on walkthrough designed for people brand new to automation — builds a real n8n workflow from scratch and introduces AI Agent nodes step by step.",
-        },
-        {
-          type: "article",
-          title: "How to Deploy n8n for Free on Railway",
-          url: "https://docs.n8n.io/hosting/installation/server-setups/railway/",
-          source: "n8n Docs",
-          description: "Step-by-step guide to hosting your own n8n instance for free — critical for running production workflows.",
-        },
-        {
-          type: "tool",
-          title: "n8n Community Forum",
-          url: "https://community.n8n.io/",
-          source: "n8n Community",
-          description: "The official n8n community. Ask questions, browse solved problems, and find workflow templates shared by others.",
-        },
-      ],
     },
     {
       id: 7,
@@ -1413,50 +1149,6 @@ These dashboards update automatically as your automation adds new data.`,
         tools: ["Airtable or Google Sheets", "Make.com or n8n", "OpenAI API", "Gmail", "Looker Studio (free)", "Loom (free, for documentation video)"],
         successCriteria: "The system should run completely automatically every Monday morning and produce a report indistinguishable from one written by a human analyst.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "Airtable Guide for Beginners — Everything You Need to Know",
-          url: "https://support.airtable.com/docs/getting-started-with-airtable",
-          source: "Airtable Support",
-          description: "Official Airtable beginner guide covering bases, tables, fields, views and linking records together.",
-        },
-        {
-          type: "article",
-          title: "Database Design for Non-Developers",
-          url: "https://www.lucidchart.com/blog/database-design-best-practices",
-          source: "Lucidchart Blog",
-          description: "Plain-English guide to designing data structures that work — essential reading before building any automation database.",
-        },
-        {
-          type: "video",
-          title: "Airtable 2026 — Full Course for Beginners",
-          url: "https://www.youtube.com/watch?v=9EI_negwSYw",
-          source: "YouTube — January 2026",
-          description: "Complete Airtable walkthrough from scratch — tables, formulas, linked records, views, and automations — updated for Airtable's 2026 interface.",
-        },
-        {
-          type: "video",
-          title: "How to Use Airtable for Beginners — Full Guide 2026 Step by Step",
-          url: "https://www.youtube.com/watch?v=bHYGrUipKQg",
-          source: "YouTube — February 2026",
-          description: "Full Airtable walkthrough covering bases, tables, linked records, formulas, and views — everything you need to build your Module 7 automation database.",
-        },
-        {
-          type: "article",
-          title: "Google Looker Studio Complete Beginner Guide",
-          url: "https://support.google.com/looker-studio/answer/6370352",
-          source: "Google Support",
-          description: "Official guide to building dashboards in Looker Studio — the free tool you will use for your automation dashboards.",
-        },
-        {
-          type: "tool",
-          title: "Airtable Universe — Community Templates",
-          url: "https://www.airtable.com/universe",
-          source: "Airtable",
-          description: "Browse hundreds of real Airtable database templates across every industry. Great source of design inspiration.",
-        },
-      ],
     },
     {
       id: 8,
@@ -1491,7 +1183,7 @@ APIs are how you access services that don't have native Zapier/Make integrations
 **DELETE** — Remove data. "Delete this record."
 
 **What an API response looks like:**
-\'\'\`json
+[ code: ]
 {
   "status": "success",
   "data": {
@@ -1501,7 +1193,7 @@ APIs are how you access services that don't have native Zapier/Make integrations
     "created_at": "2026-06-03T10:30:00Z"
   }
 }
-\'\'\`
+[ /code ]
 
 This is JSON — the most common format for API data. You already know from earlier modules how to work with JSON.`,
         },
@@ -1619,50 +1311,6 @@ This pattern works for any payment gateway: Flutterwave, Stripe, etc.`,
         tools: ["Postman (free)", "n8n or Make.com", "OpenWeatherMap / NewsAPI (free API keys)", "Airtable for storage", "Gmail for output"],
         successCriteria: "Your automation receives data from an external API, processes it meaningfully, and produces a useful output — automatically.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "What Is an API? A Beginner's Guide",
-          url: "https://www.howtogeek.com/343877/what-is-an-api/",
-          source: "How-To Geek",
-          description: "The clearest non-technical explanation of APIs available. Read this first if the concept is still fuzzy.",
-        },
-        {
-          type: "article",
-          title: "REST API Tutorial — Fundamentals for Beginners",
-          url: "https://restfulapi.net/",
-          source: "RESTfulAPI.net",
-          description: "Comprehensive guide to REST API concepts — GET, POST, PUT, DELETE, authentication, and JSON responses.",
-        },
-        {
-          type: "video",
-          title: "API Explained For Beginners 2026 | What Is API and How It Works",
-          url: "https://www.youtube.com/watch?v=3GJ6jJ5TDv4",
-          source: "YouTube — March 2026 · Simplilearn",
-          description: "Fast, visual explanation of what APIs are, how REST APIs work, and how GET/POST requests function — perfect for cementing the concept before building.",
-        },
-        {
-          type: "video",
-          title: "API Course for Beginners 2026 | Step By Step API Tutorial",
-          url: "https://www.youtube.com/watch?v=ukBCjzC_C6w",
-          source: "YouTube — December 2025 · Simplilearn",
-          description: "Comprehensive API course covering REST fundamentals, authentication, Postman testing, and how to integrate APIs into real applications.",
-        },
-        {
-          type: "article",
-          title: "Paystack Developer Documentation",
-          url: "https://paystack.com/docs/api/",
-          source: "Paystack Docs",
-          description: "Complete API reference for Paystack — the dominant payment gateway in Nigeria. Essential for building payment automations.",
-        },
-        {
-          type: "tool",
-          title: "Public APIs Directory — Free APIs to Practice With",
-          url: "https://publicapis.dev/",
-          source: "publicapis.dev",
-          description: "Curated list of hundreds of free public APIs across every category. Use these to practice API integration without needing paid access.",
-        },
-      ],
     },
     {
       id: 9,
@@ -1722,7 +1370,7 @@ Instructions that prevent the AI from going off-topic, saying wrong things, or b
 **Building the Knowledge Base:**
 Your AI needs to know your business. Create a structured FAQ document:
 
----
+
 PRODUCT INFORMATION
 Q: What is your delivery timeframe?
 A: Standard delivery is 3-5 business days within Lagos, 5-7 days nationwide.
@@ -1733,7 +1381,7 @@ A: Yes, for orders placed before 12pm to Lagos Island, Victoria Island, and Lekk
 RETURNS & REFUNDS
 Q: What is your return policy?
 A: Items can be returned within 14 days of delivery...
----
+
 
 In your automation, you'll search this document using semantic search (finding the most relevant answer even if the user doesn't use the exact words).
 
@@ -1826,50 +1474,6 @@ Body: {To: "whatsapp:+2348012345678", From: "whatsapp:+14155238886", Body: "Hell
         tools: ["n8n or Make.com", "Twilio (free sandbox)", "OpenAI API", "Airtable (conversation history)", "Google Sheets (for data lookup tool)"],
         successCriteria: "Have a 15-message conversation with your bot on WhatsApp across multiple sessions — it should remember context, answer from knowledge base, look up data, and escalate when asked.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "How to Build an AI Chatbot — Complete Guide",
-          url: "https://www.ibm.com/blog/how-to-build-a-chatbot/",
-          source: "IBM Blog",
-          description: "Comprehensive overview of chatbot architecture — from rule-based bots to LLM-powered assistants.",
-        },
-        {
-          type: "article",
-          title: "OpenAI Chat Completions API — Official Guide",
-          url: "https://platform.openai.com/docs/guides/text-generation",
-          source: "OpenAI Docs",
-          description: "Official documentation for the API powering your chatbot. Covers conversation history, system prompts and function calling.",
-        },
-        {
-          type: "video",
-          title: "n8n Tutorial for Beginners 2026 | Build Your AI Agent",
-          url: "https://www.youtube.com/watch?v=5lNy7mOuIlM",
-          source: "YouTube — March 2026",
-          description: "End-to-end walkthrough of building an AI agent in n8n that connects to messaging channels — the exact architecture used in Module 9's WhatsApp chatbot project.",
-        },
-        {
-          type: "video",
-          title: "What is n8n? Complete Beginner's Guide to Workflow Automation 2026",
-          url: "https://www.youtube.com/watch?v=GEMl9ExpKjM",
-          source: "YouTube — February 2026",
-          description: "Covers n8n webhook setup and real-time event handling — essential for building the WhatsApp message receive-and-respond loop in Module 9.",
-        },
-        {
-          type: "article",
-          title: "What is RAG? Retrieval-Augmented Generation Explained Simply",
-          url: "https://www.pinecone.io/learn/retrieval-augmented-generation/",
-          source: "Pinecone",
-          description: "Clear explanation of how to ground AI chatbots in your own business data using retrieval — the technique behind smart knowledge bases.",
-        },
-        {
-          type: "tool",
-          title: "Twilio Console — WhatsApp Sandbox",
-          url: "https://console.twilio.com/",
-          source: "Twilio",
-          description: "The platform for testing WhatsApp automation for free. Set up your sandbox here before the module project.",
-        },
-      ],
     },
     {
       id: 10,
@@ -2012,50 +1616,6 @@ All of these are buildable with what you've learned.`,
         tools: ["Make.com or n8n (your choice)", "Airtable (paid plan may be needed for volume)", "OpenAI API", "Gmail + Calendly", "Looker Studio", "Loom"],
         successCriteria: "A new entry moves from system trigger to completion automatically — every stage logged, every stakeholder notified, every action taken without human intervention except where explicitly designed.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "Sales Automation: The Complete Guide",
-          url: "https://blog.hubspot.com/sales/sales-automation",
-          source: "HubSpot Blog",
-          description: "HubSpot's comprehensive guide to automating the entire sales process — from lead capture to closed deal.",
-        },
-        {
-          type: "article",
-          title: "HR Process Automation — 10 Workflows to Automate Today",
-          url: "https://www.process.st/hr-automation/",
-          source: "Process Street",
-          description: "Practical guide to the highest-value HR automation opportunities with step-by-step implementation guidance.",
-        },
-        {
-          type: "video",
-          title: "Make.com Full Course 2026: Build Complete Business Automation Systems",
-          url: "https://www.youtube.com/watch?v=CLutx-rqGgc",
-          source: "YouTube — January 2026",
-          description: "Walks through building complete business automation systems in Make.com — lead capture, CRM updates, email sequences, and reporting pipelines end to end.",
-        },
-        {
-          type: "video",
-          title: "Make.com Tutorial for Beginners (2026) — Full Guide incl. HR & Ops Workflows",
-          url: "https://www.youtube.com/watch?v=SVkiqiSVo3k",
-          source: "YouTube — January 2026",
-          description: "Covers building multi-step business workflows in Make.com with Airtable — including HR and operations use cases directly applicable to Module 10's project.",
-        },
-        {
-          type: "article",
-          title: "How to Map and Automate Your Customer Journey",
-          url: "https://zapier.com/blog/customer-journey-automation/",
-          source: "Zapier Blog",
-          description: "Guide to mapping every customer touchpoint and identifying which interactions should be automated versus kept human.",
-        },
-        {
-          type: "tool",
-          title: "Looker Studio Gallery — Dashboard Templates",
-          url: "https://lookerstudio.google.com/gallery",
-          source: "Google Looker Studio",
-          description: "Browse real dashboard templates you can copy and adapt for your business automation reporting system.",
-        },
-      ],
     },
     {
       id: 11,
@@ -2110,7 +1670,7 @@ Without tools, an AI is just text generation. With tools, it can interact with t
 4. Add tools (connect tool nodes)
 
 **Writing effective agent prompts:**
-\'\'\`
+[ /code ]
 You are a business research analyst.
 
 Your goal is to research a given company and produce a structured intelligence report.
@@ -2133,7 +1693,7 @@ Output format:
 - Key Challenges (2 bullet points)  
 - Opportunity Assessment (1 paragraph)
 - Data sources used (list)
-\'\'\`
+[ /code ]
 
 **Memory types for agents:**
 
@@ -2222,50 +1782,6 @@ Use sub-workflow calling:
         tools: ["n8n (primary platform for this module)", "OpenAI API (GPT-4 recommended for agents)", "Airtable (agent memory)", "Serper.dev or Tavily (web search API)", "All previous tool stack"],
         successCriteria: "Your multi-agent system can receive a complex, ambiguous task and produce a complete, high-quality output through autonomous collaboration between specialized agents.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "What Are AI Agents? A Beginner's Guide",
-          url: "https://www.ibm.com/topics/ai-agents",
-          source: "IBM",
-          description: "Clear, well-structured explainer on what AI agents are, how they work, and where they are being used today.",
-        },
-        {
-          type: "article",
-          title: "LangChain Conceptual Guide — Agents",
-          url: "https://python.langchain.com/docs/concepts/agents/",
-          source: "LangChain Docs",
-          description: "The framework underlying n8n's agent system. Understanding these concepts helps you design better agents.",
-        },
-        {
-          type: "video",
-          title: "AI Agents Explained: How to Set Up and Use AI Agents in 2026",
-          url: "https://www.youtube.com/watch?v=S7CVWaGy4gk",
-          source: "YouTube — May 2026",
-          description: "The complete guide to agentic AI in 2026: how agents work, which platforms are best, prompt structures for reliable agents, and real deployment examples.",
-        },
-        {
-          type: "video",
-          title: "n8n Automation Tutorial 2026: Build AI Agents & Multi-Step Workflows",
-          url: "https://www.youtube.com/watch?v=jCWPqTDgplk",
-          source: "YouTube — April 2026",
-          description: "Advanced n8n tutorial covering AI Agent nodes, tool configuration, sub-workflow calling, and multi-agent orchestration patterns — exactly what Module 11 builds.",
-        },
-        {
-          type: "article",
-          title: "Designing Multi-Agent Systems — Patterns and Best Practices",
-          url: "https://www.anthropic.com/research/building-effective-agents",
-          source: "Anthropic",
-          description: "Research-backed guide from Anthropic on how to design reliable, effective AI agent systems — required reading.",
-        },
-        {
-          type: "tool",
-          title: "Serper.dev — Web Search API for AI Agents",
-          url: "https://serper.dev/",
-          source: "Serper",
-          description: "Affordable Google Search API that gives your AI agents real-time web access. Free tier available for development.",
-        },
-      ],
     },
     {
       id: 12,
@@ -2430,53 +1946,195 @@ Example: "HR Automation Suite for Nigerian SMEs" — sell to 50 companies at ₦
         tools: ["All tools from throughout the course", "GitHub (free) for repository", "Loom (free) for video", "Google Slides or PowerPoint for presentation", "Canva for diagrams"],
         successCriteria: "Your capstone should be something you're proud to show any employer or potential client. It should clearly demonstrate the ability to: understand a business problem, design a solution, build it reliably, document it professionally, and present it compellingly.",
       },
-      resources: [
-        {
-          type: "article",
-          title: "How to Build an AI Automation Portfolio That Gets You Hired",
-          url: "https://zapier.com/blog/automation-portfolio/",
-          source: "Zapier Blog",
-          description: "Practical advice on documenting and presenting your automation projects to employers and clients.",
-        },
-        {
-          type: "article",
-          title: "Freelancing as an Automation Specialist — How to Get Your First Client",
-          url: "https://www.upwork.com/resources/how-to-get-first-job-on-upwork",
-          source: "Upwork",
-          description: "Step-by-step guide to landing your first freelance automation project on Upwork — the world's largest freelance marketplace.",
-        },
-        {
-          type: "video",
-          title: "How to Present Your Automation Work in 2026: Setup, Strategy & Pitching",
-          url: "https://www.youtube.com/watch?v=AqVB9ZU9cGg",
-          source: "YouTube — January 2026",
-          description: "Covers how to frame and present automation projects to non-technical decision-makers — strategy, business value framing, and live demo best practices.",
-        },
-        {
-          type: "video",
-          title: "How to Build and Showcase Your AI Automation Portfolio in 2026",
-          url: "https://www.youtube.com/watch?v=MYeBSy5eHBk",
-          source: "YouTube — January 2026",
-          description: "Practical guide to documenting your automation projects, recording demo videos, writing case studies, and sharing on LinkedIn to attract clients and employers.",
-        },
-        {
-          type: "article",
-          title: "The AI Automation Landscape in Africa — Opportunities for Specialists",
-          url: "https://techcabal.com/category/artificial-intelligence/",
-          source: "TechCabal",
-          description: "Stay current on how African businesses are adopting AI and automation — essential context for building a local client base.",
-        },
-        {
-          type: "tool",
-          title: "Loom — Free Screen Recording for Portfolio Documentation",
-          url: "https://www.loom.com/",
-          source: "Loom",
-          description: "The best tool for recording your automation demos. Free plan gives you unlimited videos up to 5 minutes — perfect for portfolio showcases.",
-        },
-      ],
     },
   ],
 };
+
+const MODULE_RESOURCES = {
+  // ─── MODULE 1 ───────────────────────────────────────────────────────────────
+  1: {
+    articles: [
+      { title: "What is AI? — IBM Think", url: "https://www.ibm.com/think/topics/artificial-intelligence", desc: "IBM's plain-language introduction to AI — covers how it works, types, and real-world applications without jargon.", type: "Article" },
+      { title: "What is Automation? — Zapier", url: "https://zapier.com/blog/what-is-automation/", desc: "Zapier's practical guide to automation concepts, types, and real business applications for absolute beginners.", type: "Article" },
+      { title: "AI in African Business — TechCabal", url: "https://techcabal.com/tag/artificial-intelligence/", desc: "Ongoing coverage of AI adoption and automation trends across Africa — essential context for this course.", type: "Article" },
+    ],
+    videos: [
+      { title: "Intro to Large Language Models — Andrej Karpathy", url: "https://www.youtube.com/watch?v=zjkBMFhNj_g", desc: "The definitive 1-hour LLM explainer by Andrej Karpathy (ex-OpenAI, ex-Tesla AI Director). 4M+ views. Covers how ChatGPT-style models actually work.", type: "Video" },
+      { title: "How Large Language Models Work — IBM Technology", url: "https://www.youtube.com/watch?v=5sLYAQS9sWQ", desc: "IBM Technology (1M+ subscribers) — clean 10-minute visual explainer on LLMs. Great for sharing with non-technical stakeholders.", type: "Video" },
+    ],
+    tools: [
+      { title: "ChatGPT", url: "https://chat.openai.com", desc: "OpenAI's conversational AI — start here to get hands-on experience with LLMs.", type: "Tool" },
+      { title: "Claude.ai", url: "https://claude.ai", desc: "Anthropic's AI assistant — explore alongside ChatGPT to understand how different LLMs respond.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 2 ───────────────────────────────────────────────────────────────
+  2: {
+    articles: [
+      { title: "Prompt Engineering Guide — PromptingGuide.ai", url: "https://www.promptingguide.ai/", desc: "The most comprehensive free resource on prompt engineering — beginner to advanced with dozens of worked examples.", type: "Article" },
+      { title: "Anthropic Prompt Engineering Docs", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", desc: "Anthropic's official technical guide on prompting Claude effectively — includes chain-of-thought, structured output, and tool use.", type: "Article" },
+      { title: "OpenAI Prompt Engineering Best Practices", url: "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api", desc: "Official OpenAI guidance on writing effective prompts for production use in automated workflows.", type: "Article" },
+    ],
+    videos: [
+      { title: "Prompt Engineering Full Course 2026 — freeCodeCamp / Simplilearn", url: "https://www.youtube.com/watch?v=I1MEiaG0vW4", desc: "Full-length prompt engineering course published January 2026. Covers techniques for GPT-4o, Claude, and Gemini. freeCodeCamp-style free education.", type: "Video" },
+      { title: "The Ultimate Guide to Prompt Engineering in 2026", url: "https://www.youtube.com/watch?v=bM8Sq5gG-Hg", desc: "March 2026 guide covering context engineering and flow engineering — the evolved frameworks replacing simple trial-and-error prompting.", type: "Video" },
+    ],
+    tools: [
+      { title: "OpenAI Playground", url: "https://platform.openai.com/playground", desc: "Test prompts directly against different GPT models — the essential sandbox for developing and iterating on production prompts.", type: "Tool" },
+      { title: "Claude.ai", url: "https://claude.ai", desc: "Test prompts against Claude and compare outputs with GPT — understanding model differences makes you a better automation builder.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 3 ───────────────────────────────────────────────────────────────
+  3: {
+    articles: [
+      { title: "How to Map Business Processes for Automation — Zapier", url: "https://zapier.com/blog/business-process-automation/", desc: "Zapier's guide to identifying, mapping, and preparing business processes for automation — with real examples.", type: "Article" },
+      { title: "The BPMN Guide — Lucidchart", url: "https://www.lucidchart.com/blog/bpmn-guide", desc: "Introduction to the standard notation used by professionals for business process mapping.", type: "Article" },
+    ],
+    videos: [
+      { title: "n8n Course for Beginners — freeCodeCamp (Nov 2025)", url: "https://www.youtube.com/watch?v=GIZzRGYpCbM", desc: "freeCodeCamp (11M+ subscribers) — full beginner course covering workflow design from scratch, including REST, OAuth2, and real automation projects.", type: "Video" },
+      { title: "Zapier vs Make vs n8n 2025 — Nate Herk", url: "https://www.youtube.com/watch?v=pjuIHDl4HwY", desc: "Nate Herk (230K+ subscribers, ex-Goldman Sachs analyst) compares all three platforms to help you choose the right one before you start building.", type: "Video" },
+    ],
+    tools: [
+      { title: "draw.io (diagrams.net)", url: "https://www.diagrams.net/", desc: "Free, browser-based diagramming tool — the standard choice for creating automation flowcharts before touching any platform.", type: "Tool" },
+      { title: "Miro", url: "https://miro.com", desc: "Visual whiteboard for mapping complex business processes collaboratively.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 4 ───────────────────────────────────────────────────────────────
+  4: {
+    articles: [
+      { title: "Zapier Learning Centre", url: "https://zapier.com/learn/", desc: "Zapier's official learning centre — from your first Zap to advanced multi-step workflows with filters, paths, and Formatter.", type: "Article" },
+      { title: "How to Build a Lead Nurturing Automation — Zapier", url: "https://zapier.com/blog/lead-nurturing-automation/", desc: "Step-by-step walkthrough of building a complete sales lead nurturing system in Zapier.", type: "Article" },
+    ],
+    videos: [
+      { title: "Master Automation with Zapier — freeCodeCamp (April 2026)", url: "https://www.youtube.com/watch?v=BpMZTSmClmo", desc: "freeCodeCamp's 4-hour Zapier course published April 2026. Covers beginner through advanced, including AI-enhanced features and MCP integration.", type: "Video" },
+      { title: "Zapier AI Tutorial — Kevin Stratvert (2024)", url: "https://www.youtube.com/watch?v=JtdUgJGI_Oo", desc: "Kevin Stratvert (3M+ subscribers, ex-Microsoft PM) — comprehensive Zapier AI automation walkthrough. 500K+ views.", type: "Video" },
+    ],
+    tools: [
+      { title: "Zapier", url: "https://zapier.com", desc: "Sign up for your free Zapier account — 5 Zaps and 100 tasks/month free to get started.", type: "Tool" },
+      { title: "Zapier Templates Library", url: "https://zapier.com/apps", desc: "Thousands of pre-built Zap templates — browse by use case to jumpstart your automations.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 5 ───────────────────────────────────────────────────────────────
+  5: {
+    articles: [
+      { title: "Make.com Getting Started Guide", url: "https://www.make.com/en/help/getting-started", desc: "Make's official documentation — from your first scenario to advanced data manipulation, routers, and iterators.", type: "Article" },
+      { title: "Working with JSON in Make.com", url: "https://www.make.com/en/help/mapping/working-with-json", desc: "How to work with JSON, arrays, and complex data structures inside Make workflows — essential for AI integrations.", type: "Article" },
+    ],
+    videos: [
+      { title: "Make.com Automation Tutorial — Kevin Stratvert", url: "https://www.youtube.com/watch?v=JSA2oezQWOU", desc: "Kevin Stratvert (3M+ subscribers, ex-Microsoft PM) — one of the most-watched Make.com tutorials. Builds a complete real business workflow step by step.", type: "Video" },
+      { title: "Make.com Tutorial for Beginners 2026 — Full Guide", url: "https://www.youtube.com/watch?v=CLutx-rqGgc", desc: "January 2026 complete Make.com guide covering scenarios, AI agents, web scraping, and advanced app connections from scratch.", type: "Video" },
+    ],
+    tools: [
+      { title: "Make.com", url: "https://www.make.com", desc: "Sign up for your free Make account — 1,000 operations per month on the free plan.", type: "Tool" },
+      { title: "Make.com Template Gallery", url: "https://www.make.com/en/templates", desc: "Browse hundreds of ready-made scenario templates across business use cases.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 6 ───────────────────────────────────────────────────────────────
+  6: {
+    articles: [
+      { title: "n8n Official Documentation", url: "https://docs.n8n.io/", desc: "The official n8n docs — comprehensive guides from first workflow through advanced AI agent orchestration.", type: "Article" },
+      { title: "Learn n8n to Build Production-Grade AI Agents — freeCodeCamp", url: "https://www.freecodecamp.org/news/learn-n8n-to-design-develop-and-deploy-production-grade-ai-agents/", desc: "freeCodeCamp's December 2025 announcement of their n8n AI agents course — includes full curriculum breakdown.", type: "Article" },
+    ],
+    videos: [
+      { title: "n8n Course for Beginners — freeCodeCamp (Nov 2025)", url: "https://www.youtube.com/watch?v=GIZzRGYpCbM", desc: "freeCodeCamp (11M+ subscribers) — full beginner course, four practical projects, REST, OAuth2, and AI agent integration. Published November 2025.", type: "Video" },
+      { title: "Learn n8n: Build AI Agents — freeCodeCamp / KodeKloud (Dec 2025)", url: "https://www.youtube.com/watch?v=UIf-SlmMays", desc: "freeCodeCamp's December 2025 n8n course. Builds an Email AI Agent, RAG Customer Support Agent with Pinecone vector DB, and Research Workflow.", type: "Video" },
+    ],
+    tools: [
+      { title: "n8n Cloud", url: "https://cloud.n8n.io", desc: "Sign up for n8n's cloud offering — the easiest way to get started without any server setup.", type: "Tool" },
+      { title: "Railway (free n8n hosting)", url: "https://railway.app", desc: "Deploy n8n for free on Railway with one-click template — full control, no monthly fee.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 7 ───────────────────────────────────────────────────────────────
+  7: {
+    articles: [
+      { title: "Airtable Automation Overview", url: "https://support.airtable.com/docs/airtable-automations-overview", desc: "Airtable's official guide to their automation features and relational database design principles.", type: "Article" },
+      { title: "Getting Started with Looker Studio", url: "https://support.google.com/looker-studio/answer/9171315", desc: "Google's official guide to building auto-updating dashboards and reports in Looker Studio.", type: "Article" },
+    ],
+    videos: [
+      { title: "Airtable Tutorial for Beginners — Kevin Stratvert", url: "https://www.youtube.com/watch?v=8rM8cuTOTJI", desc: "Kevin Stratvert (3M+ subscribers) — the definitive Airtable beginner tutorial. Covers tables, views, relationships, formulas, and automations. 1M+ views.", type: "Video" },
+      { title: "n8n Course for Beginners — freeCodeCamp (Nov 2025)", url: "https://www.youtube.com/watch?v=GIZzRGYpCbM", desc: "freeCodeCamp — covers Airtable and Google Sheets as automation data backends extensively throughout the course.", type: "Video" },
+    ],
+    tools: [
+      { title: "Airtable", url: "https://airtable.com", desc: "Sign up for a free Airtable account — the best relational database tool for automation projects.", type: "Tool" },
+      { title: "Looker Studio", url: "https://lookerstudio.google.com", desc: "Free Google tool for building beautiful, auto-updating dashboards from any data source.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 8 ───────────────────────────────────────────────────────────────
+  8: {
+    articles: [
+      { title: "REST APIs: A Beginner's Guide — Red Hat", url: "https://www.redhat.com/en/topics/api/what-is-a-rest-api", desc: "Clear explanation of REST APIs, HTTP methods, and how APIs power modern software integrations.", type: "Article" },
+      { title: "Paystack API Documentation", url: "https://paystack.com/docs/api/", desc: "Paystack's official API docs — learn to integrate Nigeria's most popular payment gateway into your automations.", type: "Article" },
+    ],
+    videos: [
+      { title: "APIs for Beginners — Full Course (freeCodeCamp)", url: "https://www.youtube.com/watch?v=GZvSYJDk-us", desc: "freeCodeCamp (11M+ subscribers) — the most-watched free API course on YouTube with 1M+ views. Covers REST, JSON, authentication, and Postman.", type: "Video" },
+      { title: "Learn n8n: Build AI Agents — freeCodeCamp / KodeKloud (Dec 2025)", url: "https://www.youtube.com/watch?v=UIf-SlmMays", desc: "freeCodeCamp — this course builds real API integrations from scratch inside n8n, making it the perfect companion for this module.", type: "Video" },
+    ],
+    tools: [
+      { title: "Postman", url: "https://www.postman.com", desc: "The industry-standard tool for testing and documenting API calls — always test in Postman before wiring into your automation.", type: "Tool" },
+      { title: "OpenWeatherMap API", url: "https://openweathermap.org/api", desc: "A free weather API with a generous free tier — perfect for practising real API integration without needing business credentials.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 9 ───────────────────────────────────────────────────────────────
+  9: {
+    articles: [
+      { title: "WhatsApp Business API Setup Guide — Meta", url: "https://developers.facebook.com/docs/whatsapp/getting-started", desc: "Meta's official documentation for setting up the WhatsApp Business API for automated messaging.", type: "Article" },
+      { title: "What is RAG? — Pinecone", url: "https://www.pinecone.io/learn/retrieval-augmented-generation/", desc: "Plain-language explanation of Retrieval Augmented Generation — the technology behind AI assistants that answer from your own business data.", type: "Article" },
+    ],
+    videos: [
+      { title: "Learn n8n: Build AI Agents — freeCodeCamp / KodeKloud (Dec 2025)", url: "https://www.youtube.com/watch?v=UIf-SlmMays", desc: "freeCodeCamp — builds a full RAG Customer Support chatbot with Pinecone vector database and an AI Email Agent. Exactly what this module covers.", type: "Video" },
+      { title: "You NEED to Use n8n RIGHT NOW — NetworkChuck (July 2025)", url: "https://www.youtube.com/watch?v=ONgECvZNI3o", desc: "NetworkChuck (4M+ subscribers) — covers n8n webhooks and conversational AI workflows hands-on. Great complement to the freeCodeCamp course.", type: "Video" },
+    ],
+    tools: [
+      { title: "Twilio (WhatsApp Sandbox)", url: "https://www.twilio.com/whatsapp", desc: "Twilio's free WhatsApp sandbox — no business verification needed to start building your first chatbot.", type: "Tool" },
+      { title: "Respond.io", url: "https://respond.io", desc: "No-code platform connecting WhatsApp, AI, and your automation stack — popular with African SMEs.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 10 ──────────────────────────────────────────────────────────────
+  10: {
+    articles: [
+      { title: "Building End-to-End Sales Automation — Zapier", url: "https://zapier.com/blog/sales-automation/", desc: "Comprehensive guide to automating the complete sales cycle — from lead capture to closed deal.", type: "Article" },
+      { title: "HR Automation: A Complete Guide — Workable", url: "https://www.workable.com/hr-toolkit/hr-automation", desc: "Workable's detailed guide to automating HR processes across the full employee lifecycle.", type: "Article" },
+    ],
+    videos: [
+      { title: "Master Automation with Zapier — freeCodeCamp (April 2026)", url: "https://www.youtube.com/watch?v=BpMZTSmClmo", desc: "freeCodeCamp's 4-hour Zapier course — covers building multi-step business automation systems end-to-end, ideal for this module.", type: "Video" },
+      { title: "n8n Course for Beginners — freeCodeCamp (Nov 2025)", url: "https://www.youtube.com/watch?v=GIZzRGYpCbM", desc: "freeCodeCamp — covers building interconnected multi-automation systems with shared data models, exactly what this module teaches.", type: "Video" },
+    ],
+    tools: [
+      { title: "HubSpot CRM (free)", url: "https://www.hubspot.com/products/crm", desc: "HubSpot's free CRM — the best platform to practice sales and CRM automation integrations.", type: "Tool" },
+      { title: "Calendly", url: "https://calendly.com", desc: "Free scheduling tool that integrates with every automation platform — essential for sales and HR workflows.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 11 ──────────────────────────────────────────────────────────────
+  11: {
+    articles: [
+      { title: "Building Effective Agents — Anthropic", url: "https://www.anthropic.com/research/building-effective-agents", desc: "Anthropic's research paper on building reliable AI agents — covers tool use, memory, and multi-agent patterns. Required reading.", type: "Article" },
+      { title: "A Practical Guide to Building AI Agents — OpenAI", url: "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/", desc: "OpenAI's comprehensive guide to designing, orchestrating, and deploying AI agents safely in production.", type: "Article" },
+    ],
+    videos: [
+      { title: "Learn n8n: Build AI Agents — freeCodeCamp / KodeKloud (Dec 2025)", url: "https://www.youtube.com/watch?v=UIf-SlmMays", desc: "freeCodeCamp — dedicated AI agent course covering orchestration, tool use, memory, and RAG. The most thorough free resource for this module.", type: "Video" },
+      { title: "You NEED to Use n8n RIGHT NOW — NetworkChuck (July 2025)", url: "https://www.youtube.com/watch?v=ONgECvZNI3o", desc: "NetworkChuck (4M+ subscribers) — shows how to spin up autonomous AI agents with contextual memory inside n8n workflows.", type: "Video" },
+    ],
+    tools: [
+      { title: "Serper.dev (web search API)", url: "https://serper.dev", desc: "Fast, affordable Google Search API — the standard way to give your AI agents access to real-time web information.", type: "Tool" },
+      { title: "Tavily Search API", url: "https://tavily.com", desc: "AI-optimized search API designed specifically for agents — returns clean, structured results ideal for research agents.", type: "Tool" },
+    ],
+  },
+  // ─── MODULE 12 ──────────────────────────────────────────────────────────────
+  12: {
+    articles: [
+      { title: "What Skills Do Automation Specialists Actually Need? — Zapier", url: "https://zapier.com/blog/automation-job-skills/", desc: "Zapier's guide to the portfolio pieces and skills that hiring managers and clients actually look for.", type: "Article" },
+      { title: "Building an AI Automation Agency — n8n Blog", url: "https://blog.n8n.io/ai-automation-agency/", desc: "n8n's practical guide to pricing automation projects and building a sustainable consultancy business.", type: "Article" },
+    ],
+    videos: [
+      { title: "Master Automation with Zapier — freeCodeCamp (April 2026)", url: "https://www.youtube.com/watch?v=BpMZTSmClmo", desc: "freeCodeCamp — the 4-hour capstone-level Zapier course. Watching this before your final demo will sharpen how you present your system.", type: "Video" },
+      { title: "n8n Course for Beginners — freeCodeCamp (Nov 2025)", url: "https://www.youtube.com/watch?v=GIZzRGYpCbM", desc: "freeCodeCamp — reviewing this full course before your capstone demo helps you ensure your system matches professional standards.", type: "Video" },
+    ],
+    tools: [
+      { title: "GitHub", url: "https://github.com", desc: "Host your project documentation, architecture diagrams, and workflow exports — essential for every portfolio.", type: "Tool" },
+      { title: "Loom", url: "https://www.loom.com", desc: "Free screen recorder for creating walkthrough videos of your automation projects.", type: "Tool" },
+    ],
+  },
+};
+
 
 const tagColors = {
   Foundation: "#6B7280",
@@ -2494,6 +2152,7 @@ export default function AIAutomationCourse() {
   const [activeModule, setActiveModule] = useState(null);
   const [activeSection, setActiveSection] = useState(0);
   const [showProject, setShowProject] = useState(false);
+  const [showResources, setShowResources] = useState(false);
   const [activeProjectStep, setActiveProjectStep] = useState(null);
   const [progress, setProgress] = useState({});
   const [view, setView] = useState("home"); // home | module | project
@@ -2516,13 +2175,15 @@ export default function AIAutomationCourse() {
         setActiveSection={setActiveSection}
         showProject={showProject}
         setShowProject={setShowProject}
+        showResources={showResources}
+        setShowResources={setShowResources}
         activeProjectStep={activeProjectStep}
         setActiveProjectStep={setActiveProjectStep}
-        onBack={() => { setView("home"); setShowProject(false); setActiveSection(0); }}
+        onBack={() => { setView("home"); setShowProject(false); setShowResources(false); setActiveSection(0); }}
         completed={progress[module.id]}
         onToggleComplete={() => toggleProgress(module.id)}
         modules={COURSE_DATA.modules}
-        onNavModule={(idx) => { setActiveModule(idx); setActiveSection(0); setShowProject(false); }}
+        onNavModule={(idx) => { setActiveModule(idx); setActiveSection(0); setShowProject(false); setShowResources(false); }}
       />
     );
   }
@@ -2649,7 +2310,7 @@ function ModuleCard({ module, index, completed, onClick }) {
     >
       <div style={{
         width: 44, height: 44, borderRadius: 10,
-        background: `${module.color}15', border: '1px solid ${module.color}40`,
+        background: `${module.color}15`, border: `1px solid ${module.color}40`,
         display: "flex", alignItems: "center", justifyContent: "center",
         fontSize: 20, flexShrink: 0,
       }}>
@@ -2685,15 +2346,7 @@ function ModuleCard({ module, index, completed, onClick }) {
   );
 }
 
-function ModuleView({ module, activeSection, setActiveSection, showProject, setShowProject, activeProjectStep, setActiveProjectStep, onBack, completed, onToggleComplete, modules, onNavModule }) {
-  const [showResources, setShowResources] = useState(false);
-
-  const goToSection = (i) => { setActiveSection(i); setShowProject(false); setShowResources(false); };
-  const goToProject = () => { setShowProject(true); setShowResources(false); };
-  const goToResources = () => { setShowResources(true); setShowProject(false); };
-
-  const isLesson = !showProject && !showResources;
-
+function ModuleView({ module, activeSection, setActiveSection, showProject, setShowProject, showResources, setShowResources, activeProjectStep, setActiveProjectStep, onBack, completed, onToggleComplete, modules, onNavModule }) {
   return (
     <div style={{
       minHeight: "100vh",
@@ -2748,45 +2401,45 @@ function ModuleView({ module, activeSection, setActiveSection, showProject, setS
 
         {/* Tab Nav */}
         <div style={{
-          display: "flex", gap: 3,
+          display: "flex", gap: 4,
           background: "#0D0D18", border: "1px solid #1E1E35",
-          borderRadius: 10, padding: 4, marginBottom: 24, flexWrap: "nowrap",
+          borderRadius: 10, padding: 4, marginBottom: 24,
         }}>
           {module.sections.map((s, i) => (
             <button
               key={i}
-              onClick={() => goToSection(i)}
+              onClick={() => { setActiveSection(i); setShowProject(false); setShowResources(false); }}
               style={{
-                flex: 1, background: isLesson && activeSection === i ? `${module.color}20` : "none",
-                border: isLesson && activeSection === i ? `1px solid ${module.color}50` : "1px solid transparent",
-                color: isLesson && activeSection === i ? "#FFFFFF" : "#6666AA",
+                flex: 1, background: !showProject && !showResources && activeSection === i ? `${module.color}20` : "none",
+                border: !showProject && !showResources && activeSection === i ? `1px solid ${module.color}50` : "1px solid transparent",
+                color: !showProject && !showResources && activeSection === i ? "#FFFFFF" : "#6666AA",
                 borderRadius: 7, padding: "8px 4px", cursor: "pointer",
-                fontSize: "clamp(9px, 2vw, 12px)", fontWeight: 600, transition: "all 0.2s",
+                fontSize: "clamp(10px, 2vw, 12px)", fontWeight: 600, transition: "all 0.2s",
               }}
             >
               {i + 1}
             </button>
           ))}
           <button
-            onClick={goToProject}
+            onClick={() => { setShowProject(true); setShowResources(false); }}
             style={{
               flex: 2, background: showProject ? "#FFD70020" : "none",
               border: showProject ? "1px solid #FFD70050" : "1px solid transparent",
               color: showProject ? "#FFD700" : "#6666AA",
-              borderRadius: 7, padding: "8px 6px", cursor: "pointer",
-              fontSize: "clamp(9px, 2vw, 12px)", fontWeight: 700, transition: "all 0.2s", whiteSpace: "nowrap",
+              borderRadius: 7, padding: "8px 8px", cursor: "pointer",
+              fontSize: "clamp(10px, 2vw, 12px)", fontWeight: 700, transition: "all 0.2s",
             }}
           >
             🏗 Project
           </button>
           <button
-            onClick={goToResources}
+            onClick={() => { setShowResources(true); setShowProject(false); }}
             style={{
-              flex: 2, background: showResources ? "#7B61FF20" : "none",
-              border: showResources ? "1px solid #7B61FF60" : "1px solid transparent",
-              color: showResources ? "#A594FF" : "#6666AA",
-              borderRadius: 7, padding: "8px 6px", cursor: "pointer",
-              fontSize: "clamp(9px, 2vw, 12px)", fontWeight: 700, transition: "all 0.2s", whiteSpace: "nowrap",
+              flex: 2, background: showResources ? "rgba(0,180,216,0.15)" : "none",
+              border: showResources ? "1px solid rgba(0,180,216,0.5)" : "1px solid transparent",
+              color: showResources ? "#00B4D8" : "#6666AA",
+              borderRadius: 7, padding: "8px 8px", cursor: "pointer",
+              fontSize: "clamp(10px, 2vw, 12px)", fontWeight: 700, transition: "all 0.2s",
             }}
           >
             📚 Resources
@@ -2794,17 +2447,17 @@ function ModuleView({ module, activeSection, setActiveSection, showProject, setS
         </div>
 
         {/* Content */}
-        {isLesson ? (
+        {showResources ? (
+          <ResourcesView moduleId={module.id} color={module.color} />
+        ) : !showProject ? (
           <SectionView section={module.sections[activeSection]} color={module.color} />
-        ) : showProject ? (
+        ) : (
           <ProjectView
             project={module.project}
             color={module.color}
             activeStep={activeProjectStep}
             setActiveStep={setActiveProjectStep}
           />
-        ) : (
-          <ResourcesView resources={module.resources} color={module.color} />
         )}
 
         {/* Module Nav */}
@@ -2894,6 +2547,102 @@ function SectionView({ section, color }) {
         {section.title}
       </h2>
       <div>{renderContent(section.content)}</div>
+    </div>
+  );
+}
+
+function ResourcesView({ moduleId, color }) {
+  const resources = MODULE_RESOURCES[moduleId];
+  if (!resources) return null;
+
+  const typeConfig = {
+    Article: { bg: "rgba(0,180,216,0.08)", border: "rgba(0,180,216,0.25)", labelColor: "#00B4D8", icon: "📄" },
+    Video:   { bg: "rgba(247,37,133,0.08)", border: "rgba(247,37,133,0.25)", labelColor: "#F72585", icon: "▶" },
+    Tool:    { bg: "rgba(0,212,170,0.08)", border: "rgba(0,212,170,0.25)", labelColor: "#00D4AA", icon: "🛠" },
+  };
+
+  const sections = [
+    { key: "articles", label: "Articles & Guides", items: resources.articles },
+    { key: "videos",   label: "Videos",             items: resources.videos },
+    { key: "tools",    label: "Tools to Explore",   items: resources.tools },
+  ];
+
+  return (
+    <div>
+      <div style={{
+        background: "rgba(0,180,216,0.06)", border: "1px solid rgba(0,180,216,0.2)",
+        borderRadius: 12, padding: "16px 20px", marginBottom: 20,
+        display: "flex", alignItems: "center", gap: 12,
+      }}>
+        <div style={{ fontSize: 24 }}>📚</div>
+        <div>
+          <div style={{ fontSize: 11, color: "#00B4D8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 2 }}>Further Reading</div>
+          <p style={{ fontSize: 14, color: "#C0C0D8", margin: 0 }}>Curated articles, videos, and tools to deepen your understanding of this module's concepts.</p>
+        </div>
+      </div>
+
+      {sections.map(({ key, label, items }) => {
+        if (!items || items.length === 0) return null;
+        return (
+          <div key={key} style={{ marginBottom: 24 }}>
+            <h4 style={{
+              fontSize: 11, fontWeight: 700, color: "#8888AA",
+              textTransform: "uppercase", letterSpacing: "0.1em",
+              marginBottom: 12, paddingLeft: 2,
+            }}>
+              {label}
+            </h4>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {items.map((item, i) => {
+                const cfg = typeConfig[item.type] || typeConfig.Article;
+                return (
+                  <a
+                    key={i}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "flex", gap: 14, alignItems: "flex-start",
+                      padding: "14px 16px",
+                      background: cfg.bg,
+                      border: `1px solid ${cfg.border}`,
+                      borderRadius: 10,
+                      textDecoration: "none", cursor: "pointer",
+                      transition: "opacity 0.15s",
+                    }}
+                  >
+                    <div style={{
+                      width: 36, height: 36, borderRadius: 8,
+                      background: `${color}15`, border: `1px solid ${color}30`,
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      fontSize: 16, flexShrink: 0,
+                    }}>
+                      {cfg.icon}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                        <span style={{
+                          fontSize: 10, fontWeight: 700, textTransform: "uppercase",
+                          letterSpacing: "0.08em", color: cfg.labelColor,
+                        }}>
+                          {item.type}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: "#FFFFFF", marginBottom: 4, lineHeight: 1.3 }}>
+                        {item.title}
+                      </div>
+                      <div style={{ fontSize: 12, color: "#8888AA", lineHeight: 1.6 }}>
+                        {item.desc}
+                      </div>
+                    </div>
+                    <div style={{ color: "#4444AA", fontSize: 14, flexShrink: 0, marginTop: 2 }}>↗</div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -3007,166 +2756,6 @@ function ProjectView({ project, color, activeStep, setActiveStep }) {
           🎯 How You'll Know You've Succeeded
         </h4>
         <p style={{ fontSize: 14, lineHeight: 1.7, color: "#C0C0D8", margin: 0 }}>{project.successCriteria}</p>
-      </div>
-    </div>
-  );
-}
-
-const typeConfig = {
-  article: { icon: "📄", label: "Article", bg: "#3B82F615", border: "#3B82F640", badge: "#3B82F6" },
-  video:   { icon: "🎬", label: "Video",   bg: "#EF444415", border: "#EF444440", badge: "#EF4444" },
-  tool:    { icon: "🛠",  label: "Tool",    bg: "#F59E0B15", border: "#F59E0B40", badge: "#F59E0B" },
-};
-
-function ResourcesView({ resources, color }) {
-  const [hoveredIdx, setHoveredIdx] = useState(null);
-
-  if (!resources || resources.length === 0) {
-    return (
-      <div style={{ textAlign: "center", padding: "40px 0", color: "#6666AA" }}>
-        No resources found for this module.
-      </div>
-    );
-  }
-
-  const grouped = resources.reduce((acc, r) => {
-    if (!acc[r.type]) acc[r.type] = [];
-    acc[r.type].push(r);
-    return acc;
-  }, {});
-
-  const order = ["video", "article", "tool"];
-  const groupLabels = { video: "Watch", article: "Read", tool: "Use" };
-  const groupIcons  = { video: "📺", article: "📖", tool: "🛠" };
-
-  return (
-    <div>
-      {/* Header banner */}
-      <div style={{
-        background: "linear-gradient(135deg, rgba(123,97,255,0.08), rgba(123,97,255,0.03))",
-        border: "1px solid rgba(123,97,255,0.25)",
-        borderRadius: 12, padding: "20px", marginBottom: 24,
-        display: "flex", gap: 14, alignItems: "flex-start",
-      }}>
-        <span style={{ fontSize: 30, flexShrink: 0 }}>📚</span>
-        <div>
-          <div style={{ fontSize: 11, color: "#A594FF", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>
-            Further Learning
-          </div>
-          <h3 style={{ fontSize: 18, fontWeight: 800, color: "#FFFFFF", margin: "0 0 6px" }}>
-            Resources for this Module
-          </h3>
-          <p style={{ fontSize: 13, color: "#8888AA", margin: 0, lineHeight: 1.6 }}>
-            Hand-picked videos, articles and tools to reinforce every concept. Watch the videos while the lessons are fresh, read the articles when you need depth, and bookmark the tools before your project.
-          </p>
-        </div>
-      </div>
-
-      {/* Grouped sections */}
-      {order.filter(g => grouped[g] && grouped[g].length > 0).map(group => {
-        const cfg = typeConfig[group];
-        return (
-          <div key={group} style={{ marginBottom: 28 }}>
-            {/* Group heading */}
-            <div style={{
-              display: "flex", alignItems: "center", gap: 8, marginBottom: 12,
-            }}>
-              <span style={{ fontSize: 15 }}>{groupIcons[group]}</span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "#FFFFFF", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                {groupLabels[group]}
-              </span>
-              <span style={{
-                background: "#1E1E35", borderRadius: 10,
-                padding: "1px 8px", fontSize: 11, color: "#6666AA", fontWeight: 600,
-              }}>
-                {grouped[group].length}
-              </span>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {grouped[group].map((r, i) => {
-                const key = group + "-" + i;
-                const isHov = hoveredIdx === key;
-                return (
-                  <a
-                    key={i}
-                    href={r.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredIdx(key)}
-                    onMouseLeave={() => setHoveredIdx(null)}
-                    style={{
-                      display: "flex", gap: 14, alignItems: "flex-start",
-                      background: isHov ? cfg.bg : "rgba(255,255,255,0.02)",
-                      border: "1px solid " + (isHov ? cfg.border : "#1E1E35"),
-                      borderRadius: 10, padding: "14px 16px",
-                      textDecoration: "none", transition: "all 0.2s ease", cursor: "pointer",
-                    }}
-                  >
-                    {/* Type icon */}
-                    <div style={{
-                      width: 38, height: 38, borderRadius: 8, flexShrink: 0,
-                      background: cfg.bg, border: "1px solid " + cfg.border,
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      fontSize: 16,
-                    }}>
-                      {cfg.icon}
-                    </div>
-
-                    {/* Content */}
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{
-                        fontSize: 13, fontWeight: 700, lineHeight: 1.4, marginBottom: 6,
-                        color: isHov ? "#FFFFFF" : "#D0D0E8",
-                      }}>
-                        {r.title}
-                      </div>
-                      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
-                        <span style={{
-                          background: "#1A1A30", border: "1px solid #2A2A45",
-                          borderRadius: 10, padding: "1px 8px", fontSize: 11, color: "#6666AA",
-                        }}>
-                          {r.source}
-                        </span>
-                        <span style={{
-                          background: cfg.bg, border: "1px solid " + cfg.border,
-                          borderRadius: 10, padding: "1px 8px",
-                          fontSize: 11, color: cfg.badge, fontWeight: 600,
-                        }}>
-                          {cfg.label}
-                        </span>
-                      </div>
-                      <p style={{ fontSize: 12, color: "#7777AA", margin: 0, lineHeight: 1.6 }}>
-                        {r.description}
-                      </p>
-                    </div>
-
-                    {/* Arrow */}
-                    <div style={{
-                      color: isHov ? cfg.badge : "#2A2A45", fontSize: 16, flexShrink: 0,
-                      marginTop: 2, transition: "all 0.2s",
-                      transform: isHov ? "translateX(3px)" : "translateX(0)",
-                    }}>
-                      →
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
-
-      {/* Pro tip */}
-      <div style={{
-        background: color + "08", border: "1px solid " + color + "25",
-        borderRadius: 10, padding: "14px 16px",
-        display: "flex", gap: 10, alignItems: "flex-start",
-      }}>
-        <span style={{ fontSize: 16, flexShrink: 0 }}>💡</span>
-        <p style={{ fontSize: 13, color: "#9999BB", margin: 0, lineHeight: 1.6 }}>
-          <strong style={{ color: "#FFFFFF" }}>Pro tip:</strong> Do not try to consume everything before starting your project. Watch one video, start building, then return to the articles when you hit a specific problem. Active building beats passive watching every time.
-        </p>
       </div>
     </div>
   );
