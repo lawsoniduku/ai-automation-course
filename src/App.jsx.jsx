@@ -2136,17 +2136,18 @@ const MODULE_RESOURCES = {
 };
 
 
-const tagColors = {
-  Foundation: "#6B7280",
-  "Core Skill": "#FF6B35",
-  Build: "#3B82F6",
-  Data: "#00B4D8",
-  Technical: "#2EC4B6",
-  AI: "#F72585",
-  Systems: "#4CAF50",
-  Advanced: "#FF9800",
-  Capstone: "#FFD700",
+// ─── 3-colour palette ─────────────────────────────────────────────────────────
+const C = {
+  accent:  "#00D4AA",   // teal  — primary actions, progress, active states
+  warn:    "#F5A623",   // amber — project tab, success criteria
+  bg:      "#0A0A0F",
+  surface: "#0D0D18",
+  border:  "#1E1E35",
+  text:    "#E8E8F0",
+  textSub: "#8888AA",
+  textDim: "#C0C0D8",
 };
+
 
 export default function AIAutomationCourse() {
   const [activeModule, setActiveModule] = useState(null);
@@ -2155,35 +2156,36 @@ export default function AIAutomationCourse() {
   const [showResources, setShowResources] = useState(false);
   const [activeProjectStep, setActiveProjectStep] = useState(null);
   const [progress, setProgress] = useState({});
-  const [view, setView] = useState("home"); // home | module | project
+  const [view, setView] = useState("home");
 
   const module = activeModule !== null ? COURSE_DATA.modules[activeModule] : null;
-
-  const toggleProgress = (modId) => {
-    setProgress((p) => ({ ...p, [modId]: !p[modId] }));
-  };
-
+  const toggleProgress = (id) => setProgress(p => ({ ...p, [id]: !p[id] }));
   const completedCount = Object.values(progress).filter(Boolean).length;
-  const totalModules = COURSE_DATA.modules.length;
-  const progressPct = Math.round((completedCount / totalModules) * 100);
+  const progressPct = Math.round((completedCount / COURSE_DATA.modules.length) * 100);
+
+  const goToLesson = (idx) => { setActiveSection(idx); setShowProject(false); setShowResources(false); };
+  const goToProject = () => { setShowProject(true); setShowResources(false); };
+  const goToResources = () => { setShowResources(true); setShowProject(false); };
+  const goToModule = (idx) => { setActiveModule(idx); setActiveSection(0); setShowProject(false); setShowResources(false); };
+  const goHome = () => { setView("home"); setShowProject(false); setShowResources(false); setActiveSection(0); };
 
   if (view === "module" && module) {
     return (
       <ModuleView
         module={module}
+        modules={COURSE_DATA.modules}
         activeSection={activeSection}
-        setActiveSection={setActiveSection}
         showProject={showProject}
-        setShowProject={setShowProject}
         showResources={showResources}
-        setShowResources={setShowResources}
         activeProjectStep={activeProjectStep}
         setActiveProjectStep={setActiveProjectStep}
-        onBack={() => { setView("home"); setShowProject(false); setShowResources(false); setActiveSection(0); }}
         completed={progress[module.id]}
         onToggleComplete={() => toggleProgress(module.id)}
-        modules={COURSE_DATA.modules}
-        onNavModule={(idx) => { setActiveModule(idx); setActiveSection(0); setShowProject(false); setShowResources(false); }}
+        onBack={goHome}
+        onGoToLesson={goToLesson}
+        onGoToProject={goToProject}
+        onGoToResources={goToResources}
+        onNavModule={goToModule}
       />
     );
   }
@@ -2199,93 +2201,48 @@ export default function AIAutomationCourse() {
   );
 }
 
+// ─── HOME ─────────────────────────────────────────────────────────────────────
 function HomeView({ course, progress, completedCount, progressPct, onSelectModule }) {
   return (
-    <div style={{
-      minHeight: "100vh",
-      background: "#0A0A0F",
-      fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
-      color: "#E8E8F0",
-    }}>
+    <div style={{ minHeight: "100vh", background: C.bg, fontFamily: "'DM Sans','Segoe UI',sans-serif", color: C.text }}>
       {/* Hero */}
-      <div style={{
-        background: "linear-gradient(135deg, #0A0A0F 0%, #12121F 50%, #0F0F1A 100%)",
-        borderBottom: "1px solid #1E1E35",
-        padding: "48px 24px 40px",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        {/* Decorative grid */}
-        <div style={{
-          position: "absolute", inset: 0,
-          backgroundImage: "linear-gradient(rgba(0,212,170,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,170,0.05) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-          pointerEvents: "none",
-        }} />
-        <div style={{ position: "relative", maxWidth: 800, margin: "0 auto" }}>
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: 8,
-            background: "rgba(0,212,170,0.1)", border: "1px solid rgba(0,212,170,0.3)",
-            borderRadius: 20, padding: "4px 14px", marginBottom: 20,
-            fontSize: 12, color: "#00D4AA", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600,
-          }}>
-            <span>●</span> 12-Week Intensive Program
+      <div style={{ background: C.surface, borderBottom: `1px solid ${C.border}`, padding: "48px 24px 40px", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${C.accent}08 1px,transparent 1px),linear-gradient(90deg,${C.accent}08 1px,transparent 1px)`, backgroundSize: "40px 40px", pointerEvents: "none" }} />
+        <div style={{ position: "relative", maxWidth: 760, margin: "0 auto" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: `${C.accent}15`, border: `1px solid ${C.accent}40`, borderRadius: 20, padding: "4px 14px", marginBottom: 20, fontSize: 11, color: C.accent, letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 600 }}>
+            ● 12-Week Intensive Program
           </div>
-          <h1 style={{
-            fontSize: "clamp(32px, 6vw, 56px)", fontWeight: 800,
-            lineHeight: 1.1, marginBottom: 16,
-            background: "linear-gradient(135deg, #FFFFFF 0%, #00D4AA 100%)",
-            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-          }}>
+          <h1 style={{ fontSize: "clamp(28px,6vw,52px)", fontWeight: 800, lineHeight: 1.1, marginBottom: 14, background: `linear-gradient(135deg,#FFFFFF 0%,${C.accent} 100%)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
             {course.title}
           </h1>
-          <p style={{ fontSize: 18, color: "#8888AA", marginBottom: 8 }}>{course.subtitle}</p>
-          <p style={{ fontSize: 14, color: "#00D4AA", marginBottom: 32 }}>{course.tagline}</p>
-
-          {/* Stats */}
-          <div style={{ display: "flex", gap: 24, flexWrap: "wrap", marginBottom: 32 }}>
-            {[
-              { label: "Modules", value: "12" },
-              { label: "Projects", value: "12" },
-              { label: "Hours", value: "100+" },
-              { label: "Tools", value: "15+" },
-            ].map(s => (
-              <div key={s.label} style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 28, fontWeight: 800, color: "#FFFFFF" }}>{s.value}</div>
-                <div style={{ fontSize: 12, color: "#8888AA", textTransform: "uppercase", letterSpacing: "0.06em" }}>{s.label}</div>
+          <p style={{ fontSize: 17, color: C.textSub, marginBottom: 6 }}>{course.subtitle}</p>
+          <p style={{ fontSize: 13, color: C.accent, marginBottom: 32 }}>{course.tagline}</p>
+          <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 32 }}>
+            {[["12","Modules"],["12","Projects"],["100+","Hours"],["15+","Tools"]].map(([v,l]) => (
+              <div key={l} style={{ textAlign: "center" }}>
+                <div style={{ fontSize: 26, fontWeight: 800, color: C.text }}>{v}</div>
+                <div style={{ fontSize: 11, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.06em" }}>{l}</div>
               </div>
             ))}
           </div>
-
-          {/* Progress bar */}
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-              <span style={{ fontSize: 13, color: "#8888AA" }}>Your Progress</span>
-              <span style={{ fontSize: 13, color: "#00D4AA", fontWeight: 600 }}>{completedCount}/{12} modules completed</span>
+              <span style={{ fontSize: 13, color: C.textSub }}>Your Progress</span>
+              <span style={{ fontSize: 13, color: C.accent, fontWeight: 600 }}>{completedCount}/12 modules completed</span>
             </div>
-            <div style={{ height: 6, background: "#1E1E35", borderRadius: 3, overflow: "hidden" }}>
-              <div style={{
-                height: "100%", width: `${progressPct}%`,
-                background: "linear-gradient(90deg, #00D4AA, #7B61FF)",
-                borderRadius: 3, transition: "width 0.5s ease",
-              }} />
+            <div style={{ height: 6, background: C.border, borderRadius: 3, overflow: "hidden" }}>
+              <div style={{ height: "100%", width: `${progressPct}%`, background: C.accent, borderRadius: 3, transition: "width 0.5s ease" }} />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Module Grid */}
-      <div style={{ maxWidth: 800, margin: "0 auto", padding: "32px 24px" }}>
-        <h2 style={{ fontSize: 20, fontWeight: 700, color: "#FFFFFF", marginBottom: 24 }}>Course Modules</h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {/* Module list */}
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "32px 24px" }}>
+        <h2 style={{ fontSize: 18, fontWeight: 700, color: C.text, marginBottom: 20 }}>Course Modules</h2>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {course.modules.map((mod, idx) => (
-            <ModuleCard
-              key={mod.id}
-              module={mod}
-              index={idx}
-              completed={progress[mod.id]}
-              onClick={() => onSelectModule(idx)}
-            />
+            <ModuleCard key={mod.id} module={mod} index={idx} completed={progress[mod.id]} onClick={() => onSelectModule(idx)} />
           ))}
         </div>
       </div>
@@ -2294,236 +2251,175 @@ function HomeView({ course, progress, completedCount, progressPct, onSelectModul
 }
 
 function ModuleCard({ module, index, completed, onClick }) {
-  const [hovered, setHovered] = useState(false);
+  const [hov, setHov] = useState(false);
   return (
     <div
       onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        background: hovered ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.02)",
-        border: `1px solid ${hovered ? module.color + "60" : "#1E1E35"}`,
-        borderRadius: 12, padding: "16px 20px",
-        cursor: "pointer", transition: "all 0.2s ease",
-        display: "flex", alignItems: "center", gap: 16,
-      }}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+      style={{ background: hov ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.02)", border: `1px solid ${hov ? C.accent + "50" : C.border}`, borderRadius: 12, padding: "16px 20px", cursor: "pointer", transition: "all 0.2s", display: "flex", alignItems: "center", gap: 14 }}
     >
-      <div style={{
-        width: 44, height: 44, borderRadius: 10,
-        background: `${module.color}15`, border: `1px solid ${module.color}40`,
-        display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: 20, flexShrink: 0,
-      }}>
+      <div style={{ width: 42, height: 42, borderRadius: 10, background: `${C.accent}12`, border: `1px solid ${C.accent}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
         {module.icon}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 11, color: module.color, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-            {module.week}
-          </span>
-          <span style={{
-            fontSize: 10, background: `${tagColors[module.tag]}20`,
-            color: tagColors[module.tag], padding: "2px 8px", borderRadius: 10,
-            fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em",
-          }}>
-            {module.tag}
-          </span>
-        </div>
-        <div style={{ fontSize: 15, fontWeight: 600, color: "#E8E8F0", marginBottom: 2 }}>
-          {index + 1}. {module.title}
-        </div>
-        <div style={{ fontSize: 12, color: "#6666AA" }}>{module.duration} · {module.sections.length} lessons + project</div>
+        <div style={{ fontSize: 11, color: C.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 3 }}>{module.week}</div>
+        <div style={{ fontSize: 15, fontWeight: 600, color: C.text, marginBottom: 2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{index + 1}. {module.title}</div>
+        <div style={{ fontSize: 12, color: C.textSub }}>{module.duration} · {module.sections.length} lessons + project</div>
       </div>
       {completed && (
-        <div style={{
-          width: 24, height: 24, borderRadius: "50%",
-          background: "#00D4AA", display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 12, flexShrink: 0,
-        }}>✓</div>
+        <div style={{ width: 22, height: 22, borderRadius: "50%", background: C.accent, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: C.bg, fontWeight: 700, flexShrink: 0 }}>✓</div>
       )}
-      <div style={{ color: "#4444AA", fontSize: 16, flexShrink: 0 }}>›</div>
+      <div style={{ color: C.textSub, fontSize: 16, flexShrink: 0 }}>›</div>
     </div>
   );
 }
 
-function ModuleView({ module, activeSection, setActiveSection, showProject, setShowProject, showResources, setShowResources, activeProjectStep, setActiveProjectStep, onBack, completed, onToggleComplete, modules, onNavModule }) {
-  return (
-    <div style={{
-      minHeight: "100vh",
-      background: "#0A0A0F",
-      fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
-      color: "#E8E8F0",
-    }}>
-      {/* Module Header */}
-      <div style={{
-        background: "#0D0D18",
-        borderBottom: "1px solid #1E1E35",
-        padding: "16px 24px",
-        position: "sticky", top: 0, zIndex: 100,
-      }}>
-        <div style={{ maxWidth: 800, margin: "0 auto", display: "flex", alignItems: "center", gap: 12 }}>
-          <button onClick={onBack} style={{
-            background: "none", border: "1px solid #2A2A45",
-            color: "#8888AA", borderRadius: 8, padding: "6px 12px",
-            cursor: "pointer", fontSize: 13,
-          }}>← Back</button>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 11, color: module.color, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em" }}>{module.week}</div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "#FFFFFF", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {module.icon} {module.title}
+// ─── MODULE VIEW ──────────────────────────────────────────────────────────────
+function ModuleView({ module, modules, activeSection, showProject, showResources, activeProjectStep, setActiveProjectStep, completed, onToggleComplete, onBack, onGoToLesson, onGoToProject, onGoToResources, onNavModule }) {
+  const totalLessons = module.sections.length;
+
+  // What "tab" are we on?
+  // 0..n-1 = lessons, n = project, n+1 = resources
+  const currentTab = showResources ? totalLessons + 1 : showProject ? totalLessons : activeSection;
+  const isLastLesson = !showProject && !showResources && activeSection === totalLessons - 1;
+  const isProject = showProject && !showResources;
+  const isResources = showResources;
+
+  // Bottom inline nav logic:
+  // On a lesson: show "Next Lesson" (or "Go to Project" if last lesson)
+  // On project: show "Go to Resources"
+  // On resources: show "Next Module" (if not last)
+  const renderInlineNav = () => {
+    if (isResources) {
+      return (
+        <div style={{ display: "flex", gap: 12, marginTop: 32 }}>
+          {module.id > 1 && (
+            <button onClick={() => onNavModule(module.id - 2)} style={btnStyle("ghost")}>← Module {module.id - 1}</button>
+          )}
+          {module.id < modules.length && (
+            <button onClick={() => onNavModule(module.id)} style={btnStyle("primary")}>
+              Start Module {module.id + 1} →
+            </button>
+          )}
+          {module.id === modules.length && (
+            <div style={{ flex: 1, textAlign: "center", padding: "12px", fontSize: 14, color: C.accent, fontWeight: 600 }}>
+              🎉 You've completed the full course!
             </div>
+          )}
+        </div>
+      );
+    }
+    if (isProject) {
+      return (
+        <button onClick={onGoToResources} style={{ ...btnStyle("primary"), marginTop: 32, width: "100%" }}>
+          📚 Go to Resources →
+        </button>
+      );
+    }
+    // On a lesson
+    if (isLastLesson) {
+      return (
+        <button onClick={onGoToProject} style={{ ...btnStyle("primary"), marginTop: 32, width: "100%" }}>
+          🏗 Go to Project →
+        </button>
+      );
+    }
+    return (
+      <button onClick={() => onGoToLesson(activeSection + 1)} style={{ ...btnStyle("primary"), marginTop: 32, width: "100%" }}>
+        Next Lesson →
+      </button>
+    );
+  };
+
+  return (
+    <div style={{ minHeight: "100vh", background: C.bg, fontFamily: "'DM Sans','Segoe UI',sans-serif", color: C.text }}>
+      {/* Sticky header */}
+      <div style={{ background: C.surface, borderBottom: `1px solid ${C.border}`, padding: "14px 24px", position: "sticky", top: 0, zIndex: 100 }}>
+        <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", alignItems: "center", gap: 12 }}>
+          <button onClick={onBack} style={{ background: "none", border: `1px solid ${C.border}`, color: C.textSub, borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontSize: 12 }}>← Back</button>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 10, color: C.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em" }}>{module.week}</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: C.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{module.icon} {module.title}</div>
           </div>
-          <button
-            onClick={onToggleComplete}
-            style={{
-              background: completed ? "#00D4AA15" : "none",
-              border: `1px solid ${completed ? "#00D4AA" : "#2A2A45"}`,
-              color: completed ? "#00D4AA" : "#8888AA",
-              borderRadius: 8, padding: "6px 12px",
-              cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap",
-            }}
-          >
+          <button onClick={onToggleComplete} style={{ background: completed ? `${C.accent}15` : "none", border: `1px solid ${completed ? C.accent : C.border}`, color: completed ? C.accent : C.textSub, borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>
             {completed ? "✓ Done" : "Mark Done"}
           </button>
         </div>
       </div>
 
-      <div style={{ maxWidth: 800, margin: "0 auto", padding: "24px" }}>
+      <div style={{ maxWidth: 760, margin: "0 auto", padding: "24px 24px 48px" }}>
         {/* Overview */}
-        <div style={{
-          background: `${module.color}08`,
-          border: `1px solid ${module.color}25`,
-          borderRadius: 12, padding: "20px",
-          marginBottom: 24,
-        }}>
-          <p style={{ fontSize: 15, lineHeight: 1.7, color: "#C0C0D8", margin: 0 }}>{module.overview}</p>
+        <div style={{ background: `${C.accent}08`, border: `1px solid ${C.accent}20`, borderRadius: 12, padding: "18px 20px", marginBottom: 24 }}>
+          <p style={{ fontSize: 14, lineHeight: 1.75, color: C.textDim, margin: 0 }}>{module.overview}</p>
         </div>
 
-        {/* Tab Nav */}
-        <div style={{
-          display: "flex", gap: 4,
-          background: "#0D0D18", border: "1px solid #1E1E35",
-          borderRadius: 10, padding: 4, marginBottom: 24,
-        }}>
-          {module.sections.map((s, i) => (
-            <button
-              key={i}
-              onClick={() => { setActiveSection(i); setShowProject(false); setShowResources(false); }}
-              style={{
-                flex: 1, background: !showProject && !showResources && activeSection === i ? `${module.color}20` : "none",
-                border: !showProject && !showResources && activeSection === i ? `1px solid ${module.color}50` : "1px solid transparent",
-                color: !showProject && !showResources && activeSection === i ? "#FFFFFF" : "#6666AA",
-                borderRadius: 7, padding: "8px 4px", cursor: "pointer",
-                fontSize: "clamp(10px, 2vw, 12px)", fontWeight: 600, transition: "all 0.2s",
-              }}
-            >
-              {i + 1}
-            </button>
-          ))}
-          <button
-            onClick={() => { setShowProject(true); setShowResources(false); }}
-            style={{
-              flex: 2, background: showProject ? "#FFD70020" : "none",
-              border: showProject ? "1px solid #FFD70050" : "1px solid transparent",
-              color: showProject ? "#FFD700" : "#6666AA",
-              borderRadius: 7, padding: "8px 8px", cursor: "pointer",
-              fontSize: "clamp(10px, 2vw, 12px)", fontWeight: 700, transition: "all 0.2s",
-            }}
-          >
+        {/* Tab nav */}
+        <div style={{ display: "flex", gap: 3, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 10, padding: 4, marginBottom: 24, overflowX: "auto" }}>
+          {module.sections.map((_, i) => {
+            const active = !showProject && !showResources && activeSection === i;
+            return (
+              <button key={i} onClick={() => onGoToLesson(i)} style={{ flex: 1, minWidth: 72, background: active ? `${C.accent}20` : "none", border: `1px solid ${active ? C.accent + "50" : "transparent"}`, color: active ? C.text : C.textSub, borderRadius: 7, padding: "7px 6px", cursor: "pointer", fontSize: 11, fontWeight: 600, transition: "all 0.15s", whiteSpace: "nowrap" }}>
+                Lesson {i + 1}
+              </button>
+            );
+          })}
+          <button onClick={onGoToProject} style={{ flex: 1, minWidth: 64, background: showProject ? `${C.warn}20` : "none", border: `1px solid ${showProject ? C.warn + "60" : "transparent"}`, color: showProject ? C.warn : C.textSub, borderRadius: 7, padding: "7px 8px", cursor: "pointer", fontSize: 11, fontWeight: 700, transition: "all 0.15s", whiteSpace: "nowrap" }}>
             🏗 Project
           </button>
-          <button
-            onClick={() => { setShowResources(true); setShowProject(false); }}
-            style={{
-              flex: 2, background: showResources ? "rgba(0,180,216,0.15)" : "none",
-              border: showResources ? "1px solid rgba(0,180,216,0.5)" : "1px solid transparent",
-              color: showResources ? "#00B4D8" : "#6666AA",
-              borderRadius: 7, padding: "8px 8px", cursor: "pointer",
-              fontSize: "clamp(10px, 2vw, 12px)", fontWeight: 700, transition: "all 0.2s",
-            }}
-          >
+          <button onClick={onGoToResources} style={{ flex: 1, minWidth: 72, background: showResources ? `${C.accent}20` : "none", border: `1px solid ${showResources ? C.accent + "50" : "transparent"}`, color: showResources ? C.accent : C.textSub, borderRadius: 7, padding: "7px 8px", cursor: "pointer", fontSize: 11, fontWeight: 700, transition: "all 0.15s", whiteSpace: "nowrap" }}>
             📚 Resources
           </button>
         </div>
 
         {/* Content */}
         {showResources ? (
-          <ResourcesView moduleId={module.id} color={module.color} />
-        ) : !showProject ? (
-          <SectionView section={module.sections[activeSection]} color={module.color} />
+          <ResourcesView moduleId={module.id} />
+        ) : showProject ? (
+          <ProjectView project={module.project} activeStep={activeProjectStep} setActiveStep={setActiveProjectStep} />
         ) : (
-          <ProjectView
-            project={module.project}
-            color={module.color}
-            activeStep={activeProjectStep}
-            setActiveStep={setActiveProjectStep}
-          />
+          <SectionView section={module.sections[activeSection]} lessonNum={activeSection + 1} totalLessons={totalLessons} />
         )}
 
-        {/* Module Nav */}
-        <div style={{ display: "flex", gap: 12, marginTop: 32 }}>
-          {module.id > 1 && (
-            <button
-              onClick={() => onNavModule(module.id - 2)}
-              style={{
-                flex: 1, background: "#0D0D18", border: "1px solid #1E1E35",
-                color: "#8888AA", borderRadius: 10, padding: "12px",
-                cursor: "pointer", fontSize: 13,
-              }}
-            >
-              ← Module {module.id - 1}
-            </button>
-          )}
-          {module.id < modules.length && (
-            <button
-              onClick={() => onNavModule(module.id)}
-              style={{
-                flex: 1, background: `${module.color}15`,
-                border: `1px solid ${module.color}40`,
-                color: module.color, borderRadius: 10, padding: "12px",
-                cursor: "pointer", fontSize: 13, fontWeight: 600,
-              }}
-            >
-              Module {module.id + 1} →
-            </button>
-          )}
-        </div>
+        {/* Inline bottom nav */}
+        {renderInlineNav()}
       </div>
     </div>
   );
 }
 
-function SectionView({ section, color }) {
+function btnStyle(variant) {
+  if (variant === "primary") return { flex: 1, background: `${C.accent}20`, border: `1px solid ${C.accent}50`, color: C.accent, borderRadius: 10, padding: "13px 20px", cursor: "pointer", fontSize: 14, fontWeight: 600, transition: "all 0.2s" };
+  return { flex: 1, background: "none", border: `1px solid ${C.border}`, color: C.textSub, borderRadius: 10, padding: "13px 20px", cursor: "pointer", fontSize: 13 };
+}
+
+// ─── SECTION / LESSON VIEW ────────────────────────────────────────────────────
+function SectionView({ section, lessonNum, totalLessons }) {
   const renderContent = (text) => {
-    const lines = text.split("\n");
-    return lines.map((line, i) => {
+    return text.split("\n").map((line, i) => {
       if (line.startsWith("```")) return null;
       if (line.startsWith("**") && line.endsWith("**") && !line.slice(2, -2).includes("**")) {
-        return (
-          <p key={i} style={{ fontWeight: 700, color: "#FFFFFF", fontSize: 15, marginTop: 20, marginBottom: 6 }}>
-            {line.slice(2, -2)}
-          </p>
-        );
+        return <p key={i} style={{ fontWeight: 700, color: C.text, fontSize: 15, marginTop: 20, marginBottom: 6 }}>{line.slice(2, -2)}</p>;
       }
       if (line.startsWith("- ")) {
-        const content = line.slice(2);
-        const parts = content.split(/\*\*(.+?)\*\*/g);
+        const parts = line.slice(2).split(/\*\*(.+?)\*\*/g);
         return (
           <div key={i} style={{ display: "flex", gap: 10, marginBottom: 8, paddingLeft: 8 }}>
-            <span style={{ color, flexShrink: 0, marginTop: 2 }}>•</span>
-            <span style={{ fontSize: 14, lineHeight: 1.7, color: "#C0C0D8" }}>
-              {parts.map((part, j) => j % 2 === 1 ? <strong key={j} style={{ color: "#FFFFFF" }}>{part}</strong> : part)}
+            <span style={{ color: C.accent, flexShrink: 0, marginTop: 2 }}>•</span>
+            <span style={{ fontSize: 14, lineHeight: 1.75, color: C.textDim }}>
+              {parts.map((p, j) => j % 2 === 1 ? <strong key={j} style={{ color: C.text }}>{p}</strong> : p)}
             </span>
           </div>
         );
       }
       if (line.match(/^\d+\. /)) {
+        const num = line.match(/^\d+/)[0];
         const parts = line.replace(/^\d+\. /, "").split(/\*\*(.+?)\*\*/g);
         return (
           <div key={i} style={{ display: "flex", gap: 10, marginBottom: 8, paddingLeft: 8 }}>
-            <span style={{ color, flexShrink: 0, marginTop: 2, fontWeight: 700, fontSize: 13 }}>{line.match(/^\d+/)[0]}.</span>
-            <span style={{ fontSize: 14, lineHeight: 1.7, color: "#C0C0D8" }}>
-              {parts.map((part, j) => j % 2 === 1 ? <strong key={j} style={{ color: "#FFFFFF" }}>{part}</strong> : part)}
+            <span style={{ color: C.accent, flexShrink: 0, marginTop: 2, fontWeight: 700, fontSize: 13 }}>{num}.</span>
+            <span style={{ fontSize: 14, lineHeight: 1.75, color: C.textDim }}>
+              {parts.map((p, j) => j % 2 === 1 ? <strong key={j} style={{ color: C.text }}>{p}</strong> : p)}
             </span>
           </div>
         );
@@ -2531,111 +2427,141 @@ function SectionView({ section, color }) {
       if (line.trim() === "") return <div key={i} style={{ height: 8 }} />;
       const parts = line.split(/\*\*(.+?)\*\*/g);
       return (
-        <p key={i} style={{ fontSize: 14, lineHeight: 1.8, color: "#C0C0D8", marginBottom: 4 }}>
-          {parts.map((part, j) => j % 2 === 1 ? <strong key={j} style={{ color: "#FFFFFF" }}>{part}</strong> : part)}
+        <p key={i} style={{ fontSize: 14, lineHeight: 1.8, color: C.textDim, marginBottom: 4 }}>
+          {parts.map((p, j) => j % 2 === 1 ? <strong key={j} style={{ color: C.text }}>{p}</strong> : p)}
         </p>
       );
     });
   };
 
   return (
-    <div style={{
-      background: "#0D0D18", border: "1px solid #1E1E35",
-      borderRadius: 12, padding: "24px",
-    }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, color: "#FFFFFF", marginBottom: 20, lineHeight: 1.3 }}>
-        {section.title}
-      </h2>
+    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: "24px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+        <div style={{ background: `${C.accent}20`, border: `1px solid ${C.accent}40`, borderRadius: 6, padding: "3px 10px", fontSize: 11, color: C.accent, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", whiteSpace: "nowrap" }}>
+          Lesson {lessonNum} of {totalLessons}
+        </div>
+      </div>
+      <h2 style={{ fontSize: 20, fontWeight: 700, color: C.text, marginBottom: 20, lineHeight: 1.3 }}>{section.title}</h2>
       <div>{renderContent(section.content)}</div>
     </div>
   );
 }
 
-function ResourcesView({ moduleId, color }) {
+// ─── PROJECT VIEW ─────────────────────────────────────────────────────────────
+function ProjectView({ project, activeStep, setActiveStep }) {
+  return (
+    <div>
+      <div style={{ background: `${C.warn}08`, border: `1px solid ${C.warn}30`, borderRadius: 12, padding: "20px", marginBottom: 16 }}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 12 }}>
+          <div style={{ fontSize: 28 }}>🏗</div>
+          <div>
+            <div style={{ fontSize: 11, color: C.warn, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>Module Project</div>
+            <h3 style={{ fontSize: 18, fontWeight: 700, color: C.text, margin: 0 }}>{project.title}</h3>
+          </div>
+        </div>
+        <p style={{ fontSize: 14, lineHeight: 1.7, color: C.textDim, marginBottom: 12 }}>{project.description}</p>
+        <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+          <span style={{ fontSize: 12, color: C.textSub }}>⏱ {project.duration}</span>
+          <span style={{ fontSize: 12, color: C.textSub }}>📊 {project.difficulty}</span>
+        </div>
+      </div>
+
+      <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px", marginBottom: 14 }}>
+        <p style={{ fontSize: 11, fontWeight: 700, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 12px" }}>✅ What You'll Deliver</p>
+        {project.deliverables.map((d, i) => (
+          <div key={i} style={{ display: "flex", gap: 10, marginBottom: 8 }}>
+            <span style={{ color: C.accent, flexShrink: 0 }}>◆</span>
+            <span style={{ fontSize: 13, color: C.textDim }}>{d}</span>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px", marginBottom: 14 }}>
+        <p style={{ fontSize: 11, fontWeight: 700, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 12px" }}>📋 Step-by-Step Guide</p>
+        {project.guide.map((g, i) => {
+          const open = activeStep === i;
+          return (
+            <div key={i} style={{ marginBottom: 6 }}>
+              <button onClick={() => setActiveStep(open ? null : i)} style={{ width: "100%", background: open ? `${C.accent}10` : "rgba(255,255,255,0.02)", border: `1px solid ${open ? C.accent + "40" : C.border}`, borderRadius: 8, padding: "10px 14px", cursor: "pointer", textAlign: "left", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: 12, fontWeight: 600, color: open ? C.text : C.textDim }}>{g.step}</span>
+                <span style={{ color: open ? C.accent : C.textSub, fontSize: 16 }}>{open ? "−" : "+"}</span>
+              </button>
+              {open && (
+                <div style={{ background: "#080810", border: `1px solid ${C.accent}20`, borderTop: "none", borderRadius: "0 0 8px 8px", padding: "14px", fontSize: 13, lineHeight: 1.8, color: C.textSub }}>
+                  {g.detail}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px", marginBottom: 14 }}>
+        <p style={{ fontSize: 11, fontWeight: 700, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 12px" }}>🛠 Tools Required</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {project.tools.map((t, i) => (
+            <span key={i} style={{ background: "#1A1A30", border: `1px solid ${C.border}`, borderRadius: 20, padding: "3px 12px", fontSize: 11, color: C.textSub }}>{t}</span>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ background: `${C.accent}08`, border: `1px solid ${C.accent}25`, borderRadius: 12, padding: "18px" }}>
+        <p style={{ fontSize: 11, fontWeight: 700, color: C.accent, textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 8px" }}>🎯 How You'll Know You've Succeeded</p>
+        <p style={{ fontSize: 13, lineHeight: 1.7, color: C.textDim, margin: 0 }}>{project.successCriteria}</p>
+      </div>
+    </div>
+  );
+}
+
+// ─── RESOURCES VIEW ───────────────────────────────────────────────────────────
+function ResourcesView({ moduleId }) {
   const resources = MODULE_RESOURCES[moduleId];
   if (!resources) return null;
 
   const typeConfig = {
-    Article: { bg: "rgba(0,180,216,0.08)", border: "rgba(0,180,216,0.25)", labelColor: "#00B4D8", icon: "📄" },
-    Video:   { bg: "rgba(247,37,133,0.08)", border: "rgba(247,37,133,0.25)", labelColor: "#F72585", icon: "▶" },
-    Tool:    { bg: "rgba(0,212,170,0.08)", border: "rgba(0,212,170,0.25)", labelColor: "#00D4AA", icon: "🛠" },
+    Article: { icon: "📄", label: "Article" },
+    Video:   { icon: "▶",  label: "Video"   },
+    Tool:    { icon: "🛠", label: "Tool"     },
   };
 
   const sections = [
     { key: "articles", label: "Articles & Guides", items: resources.articles },
-    { key: "videos",   label: "Videos",             items: resources.videos },
-    { key: "tools",    label: "Tools to Explore",   items: resources.tools },
+    { key: "videos",   label: "Videos",             items: resources.videos   },
+    { key: "tools",    label: "Tools to Explore",   items: resources.tools    },
   ];
 
   return (
     <div>
-      <div style={{
-        background: "rgba(0,180,216,0.06)", border: "1px solid rgba(0,180,216,0.2)",
-        borderRadius: 12, padding: "16px 20px", marginBottom: 20,
-        display: "flex", alignItems: "center", gap: 12,
-      }}>
-        <div style={{ fontSize: 24 }}>📚</div>
+      <div style={{ background: `${C.accent}08`, border: `1px solid ${C.accent}20`, borderRadius: 12, padding: "16px 20px", marginBottom: 24, display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ fontSize: 22 }}>📚</div>
         <div>
-          <div style={{ fontSize: 11, color: "#00B4D8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 2 }}>Further Reading</div>
-          <p style={{ fontSize: 14, color: "#C0C0D8", margin: 0 }}>Curated articles, videos, and tools to deepen your understanding of this module's concepts.</p>
+          <div style={{ fontSize: 11, color: C.accent, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 2 }}>Further Reading</div>
+          <p style={{ fontSize: 13, color: C.textDim, margin: 0 }}>Curated articles, videos, and tools to deepen your understanding of this module's concepts.</p>
         </div>
       </div>
 
       {sections.map(({ key, label, items }) => {
-        if (!items || items.length === 0) return null;
+        if (!items || !items.length) return null;
         return (
-          <div key={key} style={{ marginBottom: 24 }}>
-            <h4 style={{
-              fontSize: 11, fontWeight: 700, color: "#8888AA",
-              textTransform: "uppercase", letterSpacing: "0.1em",
-              marginBottom: 12, paddingLeft: 2,
-            }}>
-              {label}
-            </h4>
+          <div key={key} style={{ marginBottom: 28 }}>
+            <h4 style={{ fontSize: 11, fontWeight: 700, color: C.textSub, textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 12px 2px" }}>{label}</h4>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {items.map((item, i) => {
                 const cfg = typeConfig[item.type] || typeConfig.Article;
                 return (
-                  <a
-                    key={i}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "flex", gap: 14, alignItems: "flex-start",
-                      padding: "14px 16px",
-                      background: cfg.bg,
-                      border: `1px solid ${cfg.border}`,
-                      borderRadius: 10,
-                      textDecoration: "none", cursor: "pointer",
-                      transition: "opacity 0.15s",
-                    }}
+                  <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "14px 16px", background: "rgba(255,255,255,0.02)", border: `1px solid ${C.border}`, borderRadius: 10, textDecoration: "none", cursor: "pointer", transition: "border-color 0.15s" }}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = C.accent + "50"}
+                    onMouseLeave={e => e.currentTarget.style.borderColor = C.border}
                   >
-                    <div style={{
-                      width: 36, height: 36, borderRadius: 8,
-                      background: `${color}15`, border: `1px solid ${color}30`,
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      fontSize: 16, flexShrink: 0,
-                    }}>
+                    <div style={{ width: 34, height: 34, borderRadius: 8, background: `${C.accent}12`, border: `1px solid ${C.accent}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0 }}>
                       {cfg.icon}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                        <span style={{
-                          fontSize: 10, fontWeight: 700, textTransform: "uppercase",
-                          letterSpacing: "0.08em", color: cfg.labelColor,
-                        }}>
-                          {item.type}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: 14, fontWeight: 600, color: "#FFFFFF", marginBottom: 4, lineHeight: 1.3 }}>
-                        {item.title}
-                      </div>
-                      <div style={{ fontSize: 12, color: "#8888AA", lineHeight: 1.6 }}>
-                        {item.desc}
-                      </div>
+                      <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: C.accent, marginBottom: 3 }}>{cfg.label}</div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: C.text, marginBottom: 4, lineHeight: 1.3 }}>{item.title}</div>
+                      <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.6 }}>{item.desc}</div>
                     </div>
-                    <div style={{ color: "#4444AA", fontSize: 14, flexShrink: 0, marginTop: 2 }}>↗</div>
+                    <div style={{ color: C.textSub, fontSize: 13, flexShrink: 0, marginTop: 2 }}>↗</div>
                   </a>
                 );
               })}
@@ -2643,120 +2569,6 @@ function ResourcesView({ moduleId, color }) {
           </div>
         );
       })}
-    </div>
-  );
-}
-
-function ProjectView({ project, color, activeStep, setActiveStep }) {
-  return (
-    <div>
-      {/* Project Header */}
-      <div style={{
-        background: "linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,215,0,0.03))",
-        border: "1px solid rgba(255,215,0,0.25)",
-        borderRadius: 12, padding: "20px", marginBottom: 20,
-      }}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 12 }}>
-          <div style={{ fontSize: 32 }}>🏗</div>
-          <div>
-            <div style={{ fontSize: 11, color: "#FFD700", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 4 }}>
-              Module Project
-            </div>
-            <h3 style={{ fontSize: 20, fontWeight: 800, color: "#FFFFFF", margin: 0 }}>{project.title}</h3>
-          </div>
-        </div>
-        <p style={{ fontSize: 14, lineHeight: 1.7, color: "#C0C0D8", marginBottom: 16 }}>{project.description}</p>
-        <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-          <div style={{ fontSize: 12, color: "#8888AA" }}>⏱ {project.duration}</div>
-          <div style={{ fontSize: 12, color: "#8888AA" }}>📊 {project.difficulty}</div>
-        </div>
-      </div>
-
-      {/* Deliverables */}
-      <div style={{
-        background: "#0D0D18", border: "1px solid #1E1E35",
-        borderRadius: 12, padding: "20px", marginBottom: 20,
-      }}>
-        <h4 style={{ fontSize: 14, fontWeight: 700, color: "#FFFFFF", marginBottom: 14, textTransform: "uppercase", letterSpacing: "0.08em", fontSize: 12 }}>
-          ✅ What You'll Deliver
-        </h4>
-        {project.deliverables.map((d, i) => (
-          <div key={i} style={{ display: "flex", gap: 10, marginBottom: 10 }}>
-            <span style={{ color, flexShrink: 0 }}>◆</span>
-            <span style={{ fontSize: 14, color: "#C0C0D8" }}>{d}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Step-by-step guide */}
-      <div style={{
-        background: "#0D0D18", border: "1px solid #1E1E35",
-        borderRadius: 12, padding: "20px", marginBottom: 20,
-      }}>
-        <h4 style={{ fontSize: 12, fontWeight: 700, color: "#FFFFFF", marginBottom: 14, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-          📋 Step-by-Step Guide
-        </h4>
-        {project.guide.map((g, i) => (
-          <div key={i} style={{ marginBottom: 8 }}>
-            <button
-              onClick={() => setActiveStep(activeStep === i ? null : i)}
-              style={{
-                width: "100%", background: activeStep === i ? `${color}10` : "rgba(255,255,255,0.02)",
-                border: `1px solid ${activeStep === i ? color + "40" : "#1E1E35"}`,
-                borderRadius: 8, padding: "12px 16px",
-                cursor: "pointer", textAlign: "left",
-                display: "flex", justifyContent: "space-between", alignItems: "center",
-              }}
-            >
-              <span style={{ fontSize: 13, fontWeight: 600, color: activeStep === i ? "#FFFFFF" : "#C0C0D8" }}>
-                {g.step}
-              </span>
-              <span style={{ color: activeStep === i ? color : "#4444AA", fontSize: 16 }}>
-                {activeStep === i ? "−" : "+"}
-              </span>
-            </button>
-            {activeStep === i && (
-              <div style={{
-                background: "#080810", border: `1px solid ${color}25`,
-                borderTop: "none", borderRadius: "0 0 8px 8px",
-                padding: "16px", fontSize: 14, lineHeight: 1.8, color: "#A0A0C0",
-              }}>
-                {g.detail}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Tools */}
-      <div style={{
-        background: "#0D0D18", border: "1px solid #1E1E35",
-        borderRadius: 12, padding: "20px", marginBottom: 20,
-      }}>
-        <h4 style={{ fontSize: 12, fontWeight: 700, color: "#FFFFFF", marginBottom: 14, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-          🛠 Tools Required
-        </h4>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {project.tools.map((t, i) => (
-            <span key={i} style={{
-              background: "#1A1A30", border: "1px solid #2A2A45",
-              borderRadius: 20, padding: "4px 12px",
-              fontSize: 12, color: "#8888AA",
-            }}>{t}</span>
-          ))}
-        </div>
-      </div>
-
-      {/* Success Criteria */}
-      <div style={{
-        background: "rgba(0,212,170,0.05)", border: "1px solid rgba(0,212,170,0.2)",
-        borderRadius: 12, padding: "20px",
-      }}>
-        <h4 style={{ fontSize: 12, fontWeight: 700, color: "#00D4AA", marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-          🎯 How You'll Know You've Succeeded
-        </h4>
-        <p style={{ fontSize: 14, lineHeight: 1.7, color: "#C0C0D8", margin: 0 }}>{project.successCriteria}</p>
-      </div>
     </div>
   );
 }
